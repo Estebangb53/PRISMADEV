@@ -6,6 +6,7 @@ import { TarjetaProyecto } from '../components/TarjetaProyecto.tsx';
 import { FranjaCTA } from '../components/FranjaCTA.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { Reveal } from '../components/Reveal.tsx';
+import { CarruselTestimonios } from '../components/CarruselTestimonios.tsx';
 import type { NavigateOptions } from '../App.tsx';
 
 interface InicioProps {
@@ -625,7 +626,10 @@ export function Inicio({ onNavigate }: InicioProps) {
         </div>
       </section>
 
-      {/* 9. Franja final con degradado */}
+      {/* 9. Testimonios de Clientes (Fondo #F5F5F7, carrusel sutil de casos de éxito) */}
+      <CarruselTestimonios />
+
+      {/* 10. Franja final con degradado */}
       <FranjaCTA
         title={
           <>

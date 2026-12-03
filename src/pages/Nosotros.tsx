@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { FranjaCTA } from '../components/FranjaCTA.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { Reveal } from '../components/Reveal.tsx';
+import { Desplegable } from '../components/Desplegable.tsx';
 
 interface NosotrosProps {
   onNavigate: (page: string) => void;
@@ -52,6 +53,53 @@ export function Nosotros({ onNavigate }: NosotrosProps) {
     'PRISMA POS · En desarrollo',
     'PRISMA OS · En construcción',
     'Prisma AI Chat · Concepto',
+  ];
+
+  const preguntasFrecuentes = [
+    {
+      num: '01',
+      pregunta: '¿Qué tipo de servicios desarrolla PRISMA?',
+      respuesta:
+        'Construimos software a medida, flujos de automatización operativa, integraciones entre herramientas e interfaces digitales enfocadas en uso real. Cada solución parte de entender la operación de tu negocio para resolver cuellos de botella concretos.',
+      initialOpen: true,
+    },
+    {
+      num: '02',
+      pregunta:
+        '¿Trabajan solo con empresas grandes o también con negocios en crecimiento?',
+      respuesta:
+        'Trabajamos tanto con emprendimientos y equipos pequeños que necesitan ordenar su operación como con empresas consolidadas que buscan conectar sistemas o automatizar procesos manuales sin fricción.',
+      initialOpen: false,
+    },
+    {
+      num: '03',
+      pregunta: '¿Cómo se define el alcance y el avance de un proyecto?',
+      respuesta:
+        'Iniciamos con una etapa de descubrimiento para aterrizar flujos, datos y prioridades sin tecnicismos. A partir de ahí, construimos por entregas parciales que puedes revisar y probar funcionando antes de pasar a la siguiente fase.',
+      initialOpen: false,
+    },
+    {
+      num: '04',
+      pregunta: '¿Pueden conectar herramientas que ya usamos en el día a día?',
+      respuesta:
+        'Sí. Integramos sistemas de ventas, inventario, facturación, mensajería o gestión mediante APIs y automatizaciones para centralizar la información y eliminar tareas repetitivas.',
+      initialOpen: false,
+    },
+    {
+      num: '05',
+      pregunta: '¿Qué ocurre después de entregar la solución?',
+      respuesta:
+        'Capacitamos a tu equipo para que opere con autonomía y mantenemos canales de soporte y mejora continua. Además, si buscas acompañamiento periódico o evolución constante, puedes apoyarte en nuestro programa de membresías SIP.',
+      initialOpen: false,
+    },
+    {
+      num: '06',
+      pregunta:
+        '¿Debo tener claridad técnica antes de contactarlos para un proyecto?',
+      respuesta:
+        'No. Basta con que nos cuentes qué quieres resolver o mejorar en tu operación; te decimos con franqueza qué conviene construir, qué no hace falta todavía y cuál es la ruta más viable para empezar.',
+      initialOpen: false,
+    },
   ];
 
   return (
@@ -290,7 +338,45 @@ export function Nosotros({ onNavigate }: NosotrosProps) {
         </div>
       </section>
 
-      {/* 8. Franja final con degradado */}
+      {/* 8. Preguntas Frecuentes sobre los servicios (Fondo blanco, acordeón limpio) */}
+      <section
+        id="faq-servicios"
+        className="w-full bg-white py-[110px] md:py-[130px]"
+      >
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-16">
+            <Reveal>
+              <span className="block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73] mb-4">
+                Preguntas frecuentes · Servicios
+              </span>
+              <h2 className="text-[40px] md:text-[80px] font-bold leading-[1] tracking-[-0.04em] text-[#0B0B0D]">
+                Dudas comunes<span className="text-[#FF2FA8]">.</span>
+              </h2>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <p className="text-[17px] md:text-[19px] leading-[1.45] text-[#424245] max-w-[440px]">
+                Respuestas directas sobre cómo trabajamos, qué desarrollamos y
+                cómo acompañamos la evolución tecnológica de tu negocio.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="flex flex-col border-t border-[#E8E8ED]">
+            {preguntasFrecuentes.map((item) => (
+              <Desplegable
+                key={item.num}
+                numero={item.num}
+                titulo={item.pregunta}
+                contenido={item.respuesta}
+                initialOpen={item.initialOpen}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Franja final con degradado */}
       <FranjaCTA
         layout="row"
         title="¿Tienes algo que quieras mejorar?"

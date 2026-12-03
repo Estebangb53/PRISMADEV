@@ -1,6 +1,13 @@
 import { useState, useEffect, KeyboardEvent } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { Check } from 'lucide-react';
+import {
+  Check,
+  ArrowRight,
+  Compass,
+  GitBranch,
+  Layers,
+  ShieldCheck,
+} from 'lucide-react';
 import { FranjaCTA } from '../components/FranjaCTA.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { Desplegable } from '../components/Desplegable.tsx';
@@ -529,16 +536,16 @@ export function SIP({ onNavigate }: SIPProps) {
             </div>
           </div>
 
-          {/* Resumen rápido del nivel activo */}
+          {/* Contenido Bento único e innovador por cada nivel */}
           <AnimatePresence mode="wait">
             <motion.div
               key={`summary-${activeData.id}`}
               initial={
-                shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }
+                shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }
               }
               animate={{ opacity: 1, y: 0 }}
               exit={
-                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }
+                shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }
               }
               transition={{
                 duration: shouldReduceMotion ? 0 : 0.35,
@@ -547,241 +554,571 @@ export function SIP({ onNavigate }: SIPProps) {
               id={`bento-panel-${activeData.id}`}
               role="tabpanel"
             >
-              <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-[32px] px-7 py-5 border border-[#E8E8ED]">
+              {/* Encabezado contextual rápido del plan seleccionado */}
+              <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white rounded-[28px] px-7 py-5 border border-[#E8E8ED]">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span
-                    style={{ borderColor: activeData.accentColor }}
-                    className="inline-flex items-center px-3.5 py-1 rounded-full text-[13px] font-semibold border-2 text-[#0B0B0D]"
-                  >
+                  <span className="text-[12px] uppercase font-bold tracking-[0.14em] text-[#6E6E73]">
+                    {activeData.num} · {activeData.nombre}
+                  </span>
+                  <span aria-hidden="true" className="text-[#E8E8ED]">
+                    |
+                  </span>
+                  <span className="text-[14px] font-bold text-[#0B0B0D]">
                     {activeData.publico}
                   </span>
-                  <p className="text-[16px] md:text-[17px] text-[#424245] font-medium">
+                  <span aria-hidden="true" className="text-[#6E6E73]">
+                    ·
+                  </span>
+                  <p className="text-[15px] md:text-[16px] text-[#424245]">
                     {activeData.resumen}
                   </p>
                 </div>
               </div>
 
-              {/* Cuadrícula Bento (3 columnas iguales, gap 20px, esquinas 50px, estética Proyectos) */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                {/* Tarjeta 1: Beneficio central & Ecosistema (col-span-2, filas 1-2, Azul #4F7BFF, texto tinta) */}
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { y: -8 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="lg:col-span-2 relative bg-[#4F7BFF] rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] overflow-hidden flex flex-col justify-between min-h-[580px] lg:min-h-[620px]"
-                >
-                  <div className="relative z-10">
-                    <div className="mb-6">
-                      <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[13px] font-semibold tracking-wide border-2 border-[#0B0B0D] text-[#0B0B0D]">
-                        {activeData.cardPrincipal.etiqueta}
-                      </span>
+              {/* =================================================================
+                  DISEÑO 01: ESSENTIAL — Modular, luminoso y didáctico (7/5 + 5/7)
+                 ================================================================= */}
+              {activeData.id === 'essential' && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                  {/* Card 1: Ruta de Despegue Digital (Blanco arquitectónico + Azul) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-7 bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] border border-[#DCE4FF] text-[#0B0B0D] flex flex-col justify-between min-h-[450px]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-6">
+                        <span className="text-[12px] uppercase font-bold tracking-[0.14em] text-[#2B5CE6]">
+                          Ruta de inicio · Essential
+                        </span>
+                        <Compass className="w-5 h-5 text-[#4F7BFF]" />
+                      </div>
+                      <h3 className="text-[36px] sm:text-[44px] lg:text-[52px] font-bold leading-[1] tracking-[-0.04em] mb-3">
+                        {activeData.cardPrincipal.titulo}
+                      </h3>
+                      <p className="text-[17px] text-[#424245] max-w-[460px]">
+                        {activeData.cardPrincipal.subtitulo}
+                      </p>
                     </div>
-                    <h3 className="text-[40px] sm:text-[50px] lg:text-[60px] font-bold leading-[1] tracking-[-0.04em] mb-3">
-                      {activeData.cardPrincipal.titulo}
-                    </h3>
-                    <p className="text-[17px] md:text-[19px] font-medium text-[#0B0B0D]/85 max-w-[440px]">
-                      {activeData.cardPrincipal.subtitulo}
-                    </p>
-                  </div>
 
-                  {/* Ventana blanca ilustrativa asomando abajo (estética Proyectos) */}
-                  <div className="mt-8 lg:mt-0 relative w-full lg:w-[calc(100%-64px)] lg:mx-auto h-[290px] sm:h-[310px] bg-white rounded-t-[28px] p-5 sm:p-7 shadow-sm border border-black/5 flex flex-col sm:flex-row gap-5 overflow-hidden">
-                    {/* Izquierda: 4 módulos del nivel */}
-                    <div className="grid grid-cols-2 gap-2.5 sm:w-1/2 shrink-0">
-                      {activeData.cardPrincipal.modulos.map((mod, mIdx) => (
-                        <motion.div
+                    {/* Línea de ruta en 3 pasos claros para emprender con orden */}
+                    <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {[
+                        {
+                          paso: 'Paso 01',
+                          titulo: 'Diagnóstico base',
+                          nota: 'Ordena tus herramientas',
+                        },
+                        {
+                          paso: 'Paso 02',
+                          titulo: 'Kit Essential',
+                          nota: 'Plantillas y sesiones',
+                        },
+                        {
+                          paso: 'Paso 03',
+                          titulo: 'Primer lanzamiento',
+                          nota: 'Descuento inicial activo',
+                        },
+                      ].map((etapa, eIdx) => {
+                        const isHighlighted =
+                          stepCycle % 3 === eIdx && !shouldReduceMotion;
+                        return (
+                          <div
+                            key={etapa.paso}
+                            className={`p-4 rounded-2xl border transition-colors ${
+                              isHighlighted
+                                ? 'bg-[#4F7BFF]/10 border-[#4F7BFF]'
+                                : 'bg-[#F5F5F7] border-[#E8E8ED]'
+                            }`}
+                          >
+                            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#2B5CE6] mb-1 tabular-nums">
+                              {etapa.paso}
+                            </span>
+                            <span className="block text-[15px] font-bold text-[#0B0B0D] mb-0.5">
+                              {etapa.titulo}
+                            </span>
+                            <span className="block text-[13px] text-[#6E6E73]">
+                              {etapa.nota}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
+
+                  {/* Card 2: Kit de Herramientas (Azul sólido #4F7BFF) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-5 bg-[#4F7BFF] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[450px]"
+                  >
+                    <div>
+                      <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-4">
+                        Módulos incluidos
+                      </span>
+                      <h3 className="text-[32px] sm:text-[38px] font-bold leading-[1.05] tracking-[-0.03em] mb-3">
+                        Todo listo para empezar con orden.
+                      </h3>
+                    </div>
+
+                    <div className="mt-6 grid grid-cols-2 gap-3">
+                      {activeData.cardPrincipal.modulos.map((mod) => (
+                        <div
                           key={mod.titulo}
-                          animate={{
-                            borderColor:
-                              stepCycle === mIdx && !shouldReduceMotion
-                                ? '#0B0B0D'
-                                : '#E8E8ED',
-                          }}
-                          className="p-3 bg-[#F5F5F7] rounded-xl flex flex-col justify-between border transition-colors"
+                          className="bg-white rounded-2xl p-4 flex flex-col justify-between min-h-[104px]"
                         >
-                          <span className="text-xs sm:text-sm font-semibold text-[#0B0B0D]">
+                          <span className="text-[14px] font-bold text-[#0B0B0D]">
                             {mod.titulo}
                           </span>
-                          <span className="text-xs font-mono text-[#6E6E73]">
+                          <span className="text-[12px] font-semibold text-[#2B5CE6]">
                             {mod.estado}
                           </span>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
+                  </motion.div>
 
-                    {/* Derecha: Estado de vinculación y botón rápido */}
-                    <div className="sm:w-1/2 flex flex-col justify-between border-t sm:border-t-0 sm:border-l border-[#E8E8ED] pt-3 sm:pt-0 sm:pl-5">
-                      <div className="flex flex-col gap-3">
-                        <span className="text-xs uppercase font-semibold text-[#6E6E73] tracking-wider">
-                          Resumen de membresía
+                  {/* Card 3: Capacitaciones prácticas (Amarillo #FFC928) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-5 bg-[#FFC928] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[300px]"
+                  >
+                    <div>
+                      <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-4">
+                        {activeData.cardAsesoria.etiqueta}
+                      </span>
+                      <h3 className="text-[32px] sm:text-[38px] font-bold leading-[1.05] tracking-[-0.03em] mb-3">
+                        {activeData.cardAsesoria.titulo}
+                      </h3>
+                      <p className="text-[16px] font-medium text-[#0B0B0D]/85">
+                        {activeData.cardAsesoria.subtitulo}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-5 border-t border-[#0B0B0D]/15 flex items-center justify-between gap-4">
+                      <span className="text-[14px] font-bold">
+                        Sesiones prácticas abiertas
+                      </span>
+                      <span className="text-[13px] font-semibold text-[#0B0B0D]/75">
+                        Sin tecnicismos
+                      </span>
+                    </div>
+                  </motion.div>
+
+                  {/* Card 4: Descuento inicial + Novedades (Naranja #FF8A3D) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-7 bg-[#FF8A3D] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[300px]"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+                      <div>
+                        <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-4">
+                          {activeData.cardDescuentos.etiqueta} · Ecosistema
                         </span>
-                        <div className="flex flex-col gap-2 text-xs sm:text-sm font-medium">
-                          {activeData.cardPrincipal.resumenFilas.map((fila) => (
+                        <h3 className="text-[32px] sm:text-[40px] font-bold leading-[1.02] tracking-[-0.03em] mb-3">
+                          {activeData.cardDescuentos.titulo}
+                        </h3>
+                        <p className="text-[16px] md:text-[17px] font-medium text-[#0B0B0D]/85 max-w-[380px]">
+                          {activeData.cardDescuentos.subtitulo}
+                        </p>
+                      </div>
+
+                      <div className="bg-white/90 rounded-2xl p-4 sm:w-[220px] shrink-0">
+                        <span className="block text-[11px] uppercase font-bold tracking-wider text-[#6E6E73] mb-2">
+                          Avances incluidos
+                        </span>
+                        <div className="flex flex-col gap-1.5 text-[13px] font-semibold text-[#0B0B0D]">
+                          {activeData.cardAcceso.productos.map((p) => (
                             <div
-                              key={fila.label}
-                              className="flex justify-between gap-2 pb-1.5 border-b border-[#E8E8ED]"
+                              key={p.nombre}
+                              className="flex justify-between gap-2"
                             >
-                              <span className="text-[#6E6E73]">
-                                {fila.label}
-                              </span>
-                              <span className="font-semibold text-[#0B0B0D] text-right">
-                                {fila.valor}
+                              <span>{p.nombre}</span>
+                              <span className="text-[#6E6E73] font-normal">
+                                {p.nivelAcceso}
                               </span>
                             </div>
                           ))}
                         </div>
                       </div>
+                    </div>
 
-                      <div className="pt-3 flex items-center justify-between gap-2">
-                        <div>
-                          <span className="text-xs text-[#6E6E73] block">
-                            Nivel activo
-                          </span>
-                          <span className="text-base sm:text-lg font-bold text-[#0B0B0D]">
-                            SIP · {activeData.nombre}
-                          </span>
-                        </div>
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#0B0B0D]/15">
+                      <span className="text-[14px] font-semibold">
+                        {activeData.cardDescuentos.nota}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleStartProject('Essential')}
+                        className="px-5 py-2.5 rounded-full bg-[#0B0B0D] text-white text-[14px] font-semibold cursor-pointer inline-flex items-center gap-2 whitespace-nowrap hover:brightness-110 transition-all"
+                      >
+                        <span>Activar Essential</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </motion.div>
+                </div>
+              )}
+
+              {/* =================================================================
+                  DISEÑO 02: PLUS — Impulso operativo 1 a 1 y flujos (Morado + Rosa)
+                 ================================================================= */}
+              {activeData.id === 'plus' && (
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                  {/* Card 1: Centro de Flujos y Automatización (Morado #9B3CF5) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-2 bg-[#9B3CF5] border-2 border-[#FF2FA8] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-white flex flex-col justify-between min-h-[520px]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-6">
+                        <span className="text-[12px] uppercase font-bold tracking-[0.14em] text-white/85">
+                          Opción recomendada · {activeData.cardPrincipal.etiqueta}
+                        </span>
+                        <GitBranch className="w-5 h-5 text-white" />
+                      </div>
+                      <h3 className="text-[38px] sm:text-[48px] lg:text-[58px] font-bold leading-[1] tracking-[-0.04em] mb-3">
+                        {activeData.cardPrincipal.titulo}
+                      </h3>
+                      <p className="text-[17px] md:text-[19px] text-white/90 max-w-[460px]">
+                        {activeData.cardPrincipal.subtitulo}
+                      </p>
+                    </div>
+
+                    {/* Visualizador de flujo conectado exclusivo del nivel Plus */}
+                    <div className="mt-8 bg-white rounded-[28px] p-5 sm:p-7 text-[#0B0B0D]">
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <span className="text-[12px] uppercase font-bold tracking-wider text-[#6E6E73]">
+                          Flujo operativo Plus
+                        </span>
+                        <span className="text-[12px] font-bold text-[#9B3CF5]">
+                          Asesoría + Integraciones
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+                        {[
+                          { label: '01 · Entrada', desc: 'Ventas y pedidos' },
+                          { label: '02 · Conexión', desc: 'APIs y reglas 1 a 1' },
+                          { label: '03 · Control', desc: 'Stock y alertas' },
+                        ].map((node, nIdx) => {
+                          const activeNode =
+                            stepCycle % 3 === nIdx && !shouldReduceMotion;
+                          return (
+                            <div
+                              key={node.label}
+                              className={`p-3.5 rounded-2xl border transition-colors ${
+                                activeNode
+                                  ? 'bg-[#9B3CF5]/10 border-[#9B3CF5]'
+                                  : 'bg-[#F5F5F7] border-[#E8E8ED]'
+                              }`}
+                            >
+                              <span className="block text-[11px] font-bold text-[#9B3CF5] tabular-nums">
+                                {node.label}
+                              </span>
+                              <span className="block text-[14px] font-bold text-[#0B0B0D] mt-0.5">
+                                {node.desc}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="pt-4 border-t border-[#E8E8ED] flex flex-wrap items-center justify-between gap-3">
+                        <span className="text-[14px] font-semibold text-[#424245]">
+                          Incluye todo Essential + sesiones 1 a 1 periódicas
+                        </span>
                         <button
                           type="button"
-                          onClick={() =>
-                            handleStartProject(activeData.tierOption)
-                          }
-                          className="px-4 py-2 rounded-full bg-[#0B0B0D] text-white text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap hover:brightness-110 transition-all"
+                          onClick={() => handleStartProject('Plus')}
+                          className="px-5 py-2 rounded-full bg-[#0B0B0D] text-white text-[13px] font-bold cursor-pointer inline-flex items-center gap-2 whitespace-nowrap hover:brightness-110 transition-all"
                         >
-                          Activar →
+                          <span>Activar Plus</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
-                  </div>
-                </motion.div>
+                  </motion.div>
 
-                {/* Tarjeta 2: Asesoría y capacitación (col-span-1, filas 1-2, Rosa #FF2FA8, texto tinta) */}
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { y: -8 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative bg-[#FF2FA8] rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] overflow-hidden flex flex-col justify-between min-h-[580px] lg:min-h-[620px]"
-                >
-                  <div className="relative z-10">
-                    <div className="mb-6">
-                      <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[13px] font-semibold tracking-wide border-2 border-[#0B0B0D] text-[#0B0B0D]">
+                  {/* Card 2: Asesorías 1 a 1 (Rosa #FF2FA8) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="bg-[#FF2FA8] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[520px]"
+                  >
+                    <div>
+                      <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-4">
                         {activeData.cardAsesoria.etiqueta}
                       </span>
+                      <h3 className="text-[34px] sm:text-[42px] font-bold leading-[1] tracking-[-0.04em] mb-3">
+                        {activeData.cardAsesoria.titulo}
+                      </h3>
+                      <p className="text-[16px] md:text-[17px] font-medium text-[#0B0B0D]/85">
+                        {activeData.cardAsesoria.subtitulo}
+                      </p>
                     </div>
-                    <h3 className="text-[36px] sm:text-[44px] lg:text-[52px] font-bold leading-[1] tracking-[-0.04em] mb-3">
-                      {activeData.cardAsesoria.titulo}
-                    </h3>
-                    <p className="text-[17px] md:text-[19px] font-medium text-[#0B0B0D]/85 max-w-[340px]">
-                      {activeData.cardAsesoria.subtitulo}
-                    </p>
-                  </div>
 
-                  {/* Tres globos de diálogo simulando acompañamiento */}
-                  <div className="mt-8 flex flex-col gap-3 max-w-sm">
-                    <motion.div
-                      animate={{
-                        opacity: stepCycle >= 1 || shouldReduceMotion ? 1 : 0.3,
-                        y: stepCycle >= 1 || shouldReduceMotion ? 0 : 8,
-                      }}
-                      transition={{ duration: 0.4 }}
-                      className="self-end bg-[#0B0B0D] text-white px-4 py-3 rounded-2xl rounded-tr-sm text-sm font-medium max-w-[88%]"
-                    >
-                      {activeData.cardAsesoria.mensajes[0]}
-                    </motion.div>
-
-                    <motion.div
-                      animate={{
-                        opacity: stepCycle >= 2 || shouldReduceMotion ? 1 : 0.3,
-                        y: stepCycle >= 2 || shouldReduceMotion ? 0 : 8,
-                      }}
-                      transition={{ duration: 0.4 }}
-                      className="self-start bg-white text-[#0B0B0D] px-4 py-3 rounded-2xl rounded-tl-sm text-sm font-medium max-w-[88%] shadow-sm"
-                    >
-                      {activeData.cardAsesoria.mensajes[1]}
-                    </motion.div>
-
-                    <motion.div
-                      animate={{
-                        opacity: stepCycle >= 3 || shouldReduceMotion ? 1 : 0.3,
-                        y: stepCycle >= 3 || shouldReduceMotion ? 0 : 8,
-                      }}
-                      transition={{ duration: 0.4 }}
-                      className="self-end bg-[#0B0B0D] text-white px-4 py-3 rounded-2xl rounded-tr-sm text-sm font-medium max-w-[88%]"
-                    >
-                      {activeData.cardAsesoria.mensajes[2]}
-                    </motion.div>
-                  </div>
-                </motion.div>
-
-                {/* Tarjeta 3: Acceso anticipado (col-span-2, fila 3, Morado #9B3CF5, texto blanco) */}
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { y: -8 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="lg:col-span-2 relative bg-[#9B3CF5] rounded-[50px] p-8 md:p-[44px] text-white overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8 min-h-[310px]"
-                >
-                  <div>
-                    <div className="mb-6">
-                      <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[13px] font-semibold tracking-wide border-2 border-white/80 text-white">
-                        {activeData.cardAcceso.etiqueta}
-                      </span>
-                    </div>
-                    <h3 className="text-[36px] sm:text-[46px] lg:text-[56px] font-bold leading-[1] tracking-[-0.04em] mb-3">
-                      {activeData.cardAcceso.titulo}
-                    </h3>
-                    <p className="text-[17px] md:text-[19px] font-medium text-white/85 max-w-[360px]">
-                      {activeData.cardAcceso.subtitulo}
-                    </p>
-                  </div>
-
-                  {/* Tres filas translúcidas (340px) */}
-                  <div className="w-full lg:w-[340px] flex flex-col gap-2.5 shrink-0">
-                    {activeData.cardAcceso.productos.map((prod, pIdx) => (
+                    <div className="mt-8 flex flex-col gap-3">
                       <motion.div
-                        key={prod.nombre}
                         animate={{
-                          x:
-                            stepCycle >= pIdx + 1 || shouldReduceMotion
-                              ? 0
-                              : 14,
-                          opacity:
-                            stepCycle >= pIdx + 1 || shouldReduceMotion
-                              ? 1
-                              : 0.45,
+                          opacity: stepCycle >= 1 || shouldReduceMotion ? 1 : 0.35,
+                          y: stepCycle >= 1 || shouldReduceMotion ? 0 : 6,
                         }}
-                        className="bg-white/15 backdrop-blur-sm px-5 py-3 rounded-2xl flex items-center justify-between text-sm font-medium border border-white/15"
+                        transition={{ duration: 0.4 }}
+                        className="self-end bg-[#0B0B0D] text-white px-4 py-3 rounded-2xl rounded-tr-sm text-[13px] font-medium max-w-[90%]"
                       >
-                        <span>{prod.nombre}</span>
-                        <span className="text-white/80 text-xs font-semibold">
-                          {prod.nivelAcceso}
-                        </span>
+                        {activeData.cardAsesoria.mensajes[0]}
                       </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
+                      <motion.div
+                        animate={{
+                          opacity: stepCycle >= 2 || shouldReduceMotion ? 1 : 0.35,
+                          y: stepCycle >= 2 || shouldReduceMotion ? 0 : 6,
+                        }}
+                        transition={{ duration: 0.4 }}
+                        className="self-start bg-white text-[#0B0B0D] px-4 py-3 rounded-2xl rounded-tl-sm text-[13px] font-medium max-w-[90%]"
+                      >
+                        {activeData.cardAsesoria.mensajes[1]}
+                      </motion.div>
+                      <motion.div
+                        animate={{
+                          opacity: stepCycle >= 3 || shouldReduceMotion ? 1 : 0.35,
+                          y: stepCycle >= 3 || shouldReduceMotion ? 0 : 6,
+                        }}
+                        transition={{ duration: 0.4 }}
+                        className="self-end bg-[#0B0B0D] text-white px-4 py-3 rounded-2xl rounded-tr-sm text-[13px] font-medium max-w-[90%]"
+                      >
+                        {activeData.cardAsesoria.mensajes[2]}
+                      </motion.div>
+                    </div>
+                  </motion.div>
 
-                {/* Tarjeta 4: Descuentos en servicios (col-span-1, fila 3, Amarillo #FFC928, texto tinta) */}
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { y: -8 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative bg-[#FFC928] rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] overflow-hidden flex flex-col justify-between min-h-[310px]"
-                >
-                  <div>
-                    <div className="mb-6">
-                      <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[13px] font-semibold tracking-wide border-2 border-[#0B0B0D] text-[#0B0B0D]">
+                  {/* Card 3: Tarifa preferencial (Blanco crisp) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#E8E8ED] text-[#0B0B0D] flex flex-col justify-between min-h-[280px]"
+                  >
+                    <div>
+                      <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#9B3CF5] mb-3">
                         {activeData.cardDescuentos.etiqueta}
                       </span>
+                      <h3 className="text-[32px] font-bold leading-[1.05] tracking-[-0.03em] mb-3">
+                        {activeData.cardDescuentos.titulo}
+                      </h3>
+                      <p className="text-[15px] text-[#424245]">
+                        {activeData.cardDescuentos.subtitulo}
+                      </p>
                     </div>
-                    <h3 className="text-[34px] sm:text-[38px] lg:text-[42px] font-bold leading-[1] tracking-[-0.04em] mb-3">
-                      {activeData.cardDescuentos.titulo}
-                    </h3>
-                    <p className="text-[17px] md:text-[19px] font-medium text-[#0B0B0D]/85 max-w-[340px]">
-                      {activeData.cardDescuentos.subtitulo}
-                    </p>
-                  </div>
+                    <span className="mt-6 text-[13px] font-semibold text-[#6E6E73]">
+                      {activeData.cardDescuentos.nota}
+                    </span>
+                  </motion.div>
 
-                  <div className="mt-6 flex items-center gap-2 text-sm font-semibold opacity-80">
-                    <span>{activeData.cardDescuentos.nota}</span>
-                  </div>
-                </motion.div>
-              </div>
+                  {/* Card 4: Beta Lab & Acceso Anticipado (Azul #4F7BFF, col-span-2) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-2 bg-[#4F7BFF] rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] text-[#0B0B0D] flex flex-col lg:flex-row lg:items-center justify-between gap-8 min-h-[280px]"
+                  >
+                    <div>
+                      <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-3">
+                        {activeData.cardAcceso.etiqueta}
+                      </span>
+                      <h3 className="text-[34px] sm:text-[42px] font-bold leading-[1] tracking-[-0.04em] mb-3">
+                        {activeData.cardAcceso.titulo}
+                      </h3>
+                      <p className="text-[16px] font-medium text-[#0B0B0D]/85 max-w-[340px]">
+                        {activeData.cardAcceso.subtitulo}
+                      </p>
+                    </div>
+
+                    <div className="w-full lg:w-[340px] flex flex-col gap-2.5 shrink-0">
+                      {activeData.cardAcceso.productos.map((prod) => (
+                        <div
+                          key={prod.nombre}
+                          className="bg-white/90 px-5 py-3 rounded-2xl flex items-center justify-between text-[14px] font-bold text-[#0B0B0D]"
+                        >
+                          <span>{prod.nombre}</span>
+                          <span className="text-[12px] font-semibold text-[#2B5CE6]">
+                            {prod.nivelAcceso}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                </div>
+              )}
+
+              {/* =================================================================
+                  DISEÑO 03: PREMIUM — Arquitectura ejecutiva e integral (12 + 4/4/4)
+                 ================================================================= */}
+              {activeData.id === 'premium' && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                  {/* Card 1: Board Ejecutivo de Arquitectura Continua (Full-width Tinta #0B0B0D) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-12 bg-[#0B0B0D] rounded-[44px] md:rounded-[50px] p-8 md:p-[48px] text-white border border-[#26262B] overflow-hidden"
+                  >
+                    <div className="w-20 h-1 rounded-full brand-gradient mb-7" />
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                      <div className="lg:col-span-6">
+                        <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#FFC928] mb-3">
+                          {activeData.cardPrincipal.etiqueta} · Dirección
+                          técnica
+                        </span>
+                        <h3 className="text-[38px] sm:text-[48px] lg:text-[56px] font-bold leading-[1] tracking-[-0.04em] mb-4">
+                          {activeData.cardPrincipal.titulo}
+                        </h3>
+                        <p className="text-[17px] md:text-[19px] text-white/80 max-w-[460px] mb-7">
+                          {activeData.cardPrincipal.subtitulo}
+                        </p>
+
+                        <button
+                          type="button"
+                          onClick={() => handleStartProject('Premium')}
+                          className="h-[50px] px-7 rounded-full brand-gradient text-[#0B0B0D] text-[15px] font-bold cursor-pointer inline-flex items-center gap-2 whitespace-nowrap hover:brightness-105 transition-all"
+                        >
+                          <span>Activar Premium</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      {/* Stack arquitectónico en 3 capas */}
+                      <div className="lg:col-span-6 flex flex-col gap-3">
+                        {[
+                          {
+                            capa: 'Capa 01 · Operación',
+                            titulo: 'Flujos, permisos y automatización integral',
+                            estado: 'Activa',
+                          },
+                          {
+                            capa: 'Capa 02 · Datos e APIs',
+                            titulo: 'Arquitectura conectada entre áreas',
+                            estado: 'Estratégica',
+                          },
+                          {
+                            capa: 'Capa 03 · Evolución',
+                            titulo: 'Dirección técnica continua post-entrega',
+                            estado: 'Permanente',
+                          },
+                        ].map((layer, lIdx) => {
+                          const activeLayer =
+                            stepCycle % 3 === lIdx && !shouldReduceMotion;
+                          return (
+                            <div
+                              key={layer.capa}
+                              className={`p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-4 transition-colors ${
+                                activeLayer
+                                  ? 'bg-white/10 border-[#FF2FA8]'
+                                  : 'bg-white/5 border-white/10'
+                              }`}
+                            >
+                              <div>
+                                <span className="block text-[11px] uppercase font-bold tracking-wider text-[#FFC928] tabular-nums">
+                                  {layer.capa}
+                                </span>
+                                <span className="block text-[15px] sm:text-[16px] font-bold text-white mt-0.5">
+                                  {layer.titulo}
+                                </span>
+                              </div>
+                              <span className="text-[12px] font-semibold text-white/80 shrink-0">
+                                {layer.estado}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  {/* Card 2: Máxima cobertura (Degradado completo PRISMA) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-4 brand-gradient rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] text-[#0B0B0D] flex flex-col justify-between min-h-[290px]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <span className="text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/80">
+                          {activeData.cardDescuentos.etiqueta}
+                        </span>
+                        <ShieldCheck className="w-5 h-5 text-[#0B0B0D]" />
+                      </div>
+                      <h3 className="text-[32px] font-bold leading-[1.05] tracking-[-0.03em] mb-3">
+                        {activeData.cardDescuentos.titulo}
+                      </h3>
+                      <p className="text-[15px] font-medium text-[#0B0B0D]/85">
+                        {activeData.cardDescuentos.subtitulo}
+                      </p>
+                    </div>
+                    <span className="mt-6 text-[13px] font-bold text-[#0B0B0D]">
+                      {activeData.cardDescuentos.nota}
+                    </span>
+                  </motion.div>
+
+                  {/* Card 3: Aliado constante (Blanco con borde limpio) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-4 bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#E8E8ED] text-[#0B0B0D] flex flex-col justify-between min-h-[290px]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <span className="text-[12px] uppercase font-bold tracking-[0.14em] text-[#6E6E73]">
+                          {activeData.cardAsesoria.etiqueta}
+                        </span>
+                        <Layers className="w-5 h-5 text-[#0B0B0D]" />
+                      </div>
+                      <h3 className="text-[32px] font-bold leading-[1.05] tracking-[-0.03em] mb-3">
+                        {activeData.cardAsesoria.titulo}
+                      </h3>
+                      <p className="text-[15px] text-[#424245]">
+                        {activeData.cardAsesoria.subtitulo}
+                      </p>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-[#E8E8ED] flex justify-between text-[13px] font-semibold text-[#0B0B0D]">
+                      <span>Antes · Durante · Post-entrega</span>
+                    </div>
+                  </motion.div>
+
+                  {/* Card 4: Prioridad Total en Pilotos (Tinta oscura #16161B) */}
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-4 bg-[#16161B] rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#26262B] text-white flex flex-col justify-between min-h-[290px]"
+                  >
+                    <div>
+                      <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#FFC928] mb-4">
+                        {activeData.cardAcceso.etiqueta}
+                      </span>
+                      <h3 className="text-[32px] font-bold leading-[1.05] tracking-[-0.03em] mb-4">
+                        {activeData.cardAcceso.titulo}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      {activeData.cardAcceso.productos.map((prod) => (
+                        <div
+                          key={prod.nombre}
+                          className="bg-white/8 border border-white/10 px-4 py-2.5 rounded-xl flex items-center justify-between text-[13px] font-medium"
+                        >
+                          <span className="font-bold text-white">
+                            {prod.nombre}
+                          </span>
+                          <span className="text-[#FFC928] font-semibold">
+                            {prod.nivelAcceso}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
 
@@ -839,14 +1176,19 @@ export function SIP({ onNavigate }: SIPProps) {
 
           <div className="sip-card-container grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-9 items-stretch max-w-[1260px] mx-auto">
             {niveles.map((nivel, idx) => {
+              const isEssential = nivel.id === 'essential';
               const isFeatured = nivel.id === 'plus';
               const isPremium = nivel.id === 'premium';
-              const stageSub =
-                nivel.id === 'essential'
-                  ? '/ inicio'
-                  : nivel.id === 'plus'
-                    ? '/ periódicas'
-                    : '/ integral';
+              const stageSub = isEssential
+                ? '/ inicio'
+                : isFeatured
+                  ? '/ periódicas'
+                  : '/ integral';
+              const tierKicker = isEssential
+                ? 'Entrada al ecosistema'
+                : isFeatured
+                  ? 'Mayor demanda'
+                  : 'Cobertura total';
 
               return (
                 <Reveal
@@ -864,7 +1206,9 @@ export function SIP({ onNavigate }: SIPProps) {
                     className={`relative rounded-[44px] md:rounded-[50px] flex flex-col justify-between h-full transition-all ${
                       isFeatured
                         ? 'bg-[#9B3CF5] text-white scale-105 p-[56px] border-2 border-[#FF2FA8] ring-4 ring-[#FF2FA8]/15 lg:-translate-y-2 shadow-[0_24px_60px_-16px_rgba(155,60,245,0.28)]'
-                        : 'bg-[#F5F5F7] border border-[#E8E8ED] hover:border-[#0B0B0D]/25 text-[#0B0B0D] p-7 sm:p-8 md:p-9'
+                        : isPremium
+                          ? 'bg-[#0B0B0D] text-white border border-[#26262B] hover:border-[#FF2FA8]/50 shadow-[0_18px_45px_-20px_rgba(11,11,13,0.45)] p-7 sm:p-8 md:p-9'
+                          : 'bg-white text-[#0B0B0D] border border-[#DCE4FF] hover:border-[#4F7BFF]/60 shadow-[0_12px_36px_-18px_rgba(79,123,255,0.18)] p-7 sm:p-8 md:p-9'
                     }`}
                   >
                     {isFeatured && (
@@ -874,36 +1218,55 @@ export function SIP({ onNavigate }: SIPProps) {
                     )}
 
                     <div>
+                      {/* Identidad visual diferenciada por plan */}
+                      <div
+                        className={`h-1 rounded-full mb-6 ${
+                          isFeatured
+                            ? 'w-14 bg-white/75'
+                            : isPremium
+                              ? 'w-16 brand-gradient'
+                              : 'w-12 bg-[#4F7BFF]'
+                        }`}
+                      />
+
                       <div className="flex items-center justify-between gap-3 mb-7">
                         <div className="flex items-center gap-3.5">
                           <div
-                            style={
-                              isFeatured
-                                ? undefined
-                                : {
-                                    backgroundColor: isPremium
-                                      ? 'rgba(255, 47, 168, 0.14)'
-                                      : 'rgba(79, 123, 255, 0.14)',
-                                  }
-                            }
                             className={`w-11 h-11 rounded-2xl flex items-center justify-center tabular-nums text-sm font-bold shrink-0 ${
                               isFeatured
                                 ? 'bg-white text-[#9B3CF5]'
-                                : 'text-[#0B0B0D]'
+                                : isPremium
+                                  ? 'bg-white/10 text-white border border-white/15'
+                                  : 'bg-[#4F7BFF]/12 text-[#2B5CE6] border border-[#4F7BFF]/25'
                             }`}
                           >
                             {nivel.num}
                           </div>
 
-                          <h3
-                            className={`font-bold tracking-[-0.02em] leading-tight ${
-                              isFeatured
-                                ? 'text-[26px] md:text-[28px] text-white'
-                                : 'text-[23px] md:text-[25px] text-[#0B0B0D]'
-                            }`}
-                          >
-                            {nivel.nombre}
-                          </h3>
+                          <div>
+                            <span
+                              className={`block text-[11px] uppercase font-semibold tracking-[0.14em] mb-0.5 ${
+                                isFeatured
+                                  ? 'text-white/80'
+                                  : isPremium
+                                    ? 'text-[#FFC928]'
+                                    : 'text-[#2B5CE6]'
+                              }`}
+                            >
+                              {tierKicker}
+                            </span>
+                            <h3
+                              className={`font-bold tracking-[-0.02em] leading-tight ${
+                                isFeatured
+                                  ? 'text-[26px] md:text-[28px] text-white'
+                                  : isPremium
+                                    ? 'text-[23px] md:text-[25px] text-white'
+                                    : 'text-[23px] md:text-[25px] text-[#0B0B0D]'
+                              }`}
+                            >
+                              {nivel.nombre}
+                            </h3>
+                          </div>
                         </div>
                       </div>
 
@@ -913,18 +1276,22 @@ export function SIP({ onNavigate }: SIPProps) {
                           className={`font-bold tracking-[-0.03em] leading-tight ${
                             isFeatured
                               ? 'text-[30px] md:text-[34px] text-white'
-                              : 'text-[26px] md:text-[30px] text-[#0B0B0D]'
+                              : isPremium
+                                ? 'text-[26px] md:text-[30px] text-white'
+                                : 'text-[26px] md:text-[30px] text-[#0B0B0D]'
                           }`}
                         >
-                          {nivel.id === 'essential'
+                          {isEssential
                             ? 'Orientación base'
-                            : nivel.id === 'plus'
+                            : isFeatured
                               ? 'Asesorías 1 a 1'
                               : 'Dirección continua'}
                         </span>
                         <span
                           className={`text-[14px] font-medium ${
-                            isFeatured ? 'text-white/80' : 'text-[#6E6E73]'
+                            isFeatured || isPremium
+                              ? 'text-white/75'
+                              : 'text-[#6E6E73]'
                           }`}
                         >
                           {stageSub}
@@ -933,7 +1300,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                       <p
                         className={`text-[15px] leading-relaxed ${
-                          isFeatured ? 'text-white/90' : 'text-[#424245]'
+                          isFeatured
+                            ? 'text-white/90'
+                            : isPremium
+                              ? 'text-white/80'
+                              : 'text-[#424245]'
                         }`}
                       >
                         {nivel.resumen}
@@ -942,33 +1313,32 @@ export function SIP({ onNavigate }: SIPProps) {
                       {/* Línea divisoria limpia */}
                       <div
                         className={`my-6 md:my-7 border-t ${
-                          isFeatured ? 'border-white/25' : 'border-[#E8E8ED]'
+                          isFeatured
+                            ? 'border-white/25'
+                            : isPremium
+                              ? 'border-white/15'
+                              : 'border-[#E8E8ED]'
                         }`}
                       />
 
-                      {/* Lista corta con check suave al estilo de la referencia */}
+                      {/* Lista corta con check estilizado por plan */}
                       <ul className="flex flex-col gap-3.5 mb-8">
                         {nivel.beneficiosLista.map((beneficio, bIdx) => (
                           <li
                             key={bIdx}
                             className={`flex items-center gap-3 text-[15px] font-medium ${
-                              isFeatured ? 'text-white' : 'text-[#0B0B0D]'
+                              isFeatured || isPremium
+                                ? 'text-white'
+                                : 'text-[#0B0B0D]'
                             }`}
                           >
                             <span
-                              style={
-                                isFeatured
-                                  ? undefined
-                                  : {
-                                      backgroundColor: isPremium
-                                        ? 'rgba(255, 47, 168, 0.14)'
-                                        : 'rgba(79, 123, 255, 0.14)',
-                                    }
-                              }
                               className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
                                 isFeatured
                                   ? 'bg-white text-[#9B3CF5]'
-                                  : 'text-[#0B0B0D]'
+                                  : isPremium
+                                    ? 'bg-white/12 text-[#FFC928]'
+                                    : 'bg-[#4F7BFF]/14 text-[#2B5CE6]'
                               }`}
                             >
                               <Check className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -995,7 +1365,9 @@ export function SIP({ onNavigate }: SIPProps) {
                         className={`w-full px-6 rounded-full font-bold text-[15px] cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap transition-all ${
                           isFeatured
                             ? 'h-[54px] bg-white text-[#0B0B0D]'
-                            : 'h-[50px] bg-[#0B0B0D] text-white'
+                            : isPremium
+                              ? 'h-[50px] brand-gradient text-[#0B0B0D]'
+                              : 'h-[50px] bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-[#D8D8DF] text-[#0B0B0D]'
                         }`}
                       >
                         <span>Empezar con {nivel.nombre}</span>
@@ -1011,8 +1383,8 @@ export function SIP({ onNavigate }: SIPProps) {
                           )
                         }
                         className={`py-1 text-[13px] font-medium cursor-pointer transition-colors ${
-                          isFeatured
-                            ? 'text-white/85 hover:text-white'
+                          isFeatured || isPremium
+                            ? 'text-white/80 hover:text-white'
                             : 'text-[#6E6E73] hover:text-[#0B0B0D]'
                         }`}
                       >
