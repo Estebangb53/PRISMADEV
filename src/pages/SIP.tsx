@@ -582,9 +582,11 @@ export function SIP({ onNavigate }: SIPProps) {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                   {/* Card 1: Ruta de Despegue Digital (Blanco arquitectónico + Azul) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-7 bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] border border-[#DCE4FF] text-[#0B0B0D] flex flex-col justify-between min-h-[450px]"
+                    className="lg:col-span-7 bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] border border-[#DCE4FF] text-[#0B0B0D] flex flex-col justify-between min-h-[450px] transition-shadow duration-300 hover:shadow-[0_24px_54px_-18px_rgba(79,123,255,0.22)]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-6">
@@ -648,9 +650,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 2: Kit de Herramientas (Azul sólido #4F7BFF) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-5 bg-[#4F7BFF] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[450px]"
+                    className="lg:col-span-5 bg-[#4F7BFF] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[450px] transition-shadow duration-300 hover:shadow-[0_24px_54px_-18px_rgba(79,123,255,0.38)]"
                   >
                     <div>
                       <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-4">
@@ -680,9 +684,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 3: Capacitaciones prácticas (Amarillo #FFC928) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-5 bg-[#FFC928] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[300px]"
+                    className="lg:col-span-5 bg-[#FFC928] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[300px] transition-shadow duration-300 hover:shadow-[0_24px_54px_-18px_rgba(255,201,40,0.35)]"
                   >
                     <div>
                       <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-4">
@@ -708,9 +714,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 4: Descuento inicial + Novedades (Naranja #FF8A3D) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-7 bg-[#FF8A3D] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[300px]"
+                    className="lg:col-span-7 bg-[#FF8A3D] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[300px] transition-shadow duration-300 hover:shadow-[0_24px_54px_-18px_rgba(255,138,61,0.38)]"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                       <div>
@@ -769,9 +777,11 @@ export function SIP({ onNavigate }: SIPProps) {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                   {/* Card 1: Centro de Flujos y Automatización (Morado #9B3CF5) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-2 bg-[#9B3CF5] border-2 border-[#FF2FA8] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-white flex flex-col justify-between min-h-[520px]"
+                    className="lg:col-span-2 bg-[#9B3CF5] border-2 border-[#FF2FA8] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-white flex flex-col justify-between min-h-[520px] transition-shadow duration-300 hover:shadow-[0_24px_56px_-18px_rgba(155,60,245,0.36)]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-6">
@@ -845,9 +855,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 2: Asesorías 1 a 1 (Rosa #FF2FA8) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="bg-[#FF2FA8] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[520px]"
+                    className="bg-[#FF2FA8] rounded-[44px] md:rounded-[50px] p-8 md:p-[44px] text-[#0B0B0D] flex flex-col justify-between min-h-[520px] transition-shadow duration-300 hover:shadow-[0_24px_56px_-18px_rgba(255,47,168,0.36)]"
                   >
                     <div>
                       <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-4">
@@ -897,9 +909,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 3: Tarifa preferencial (Blanco crisp) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#E8E8ED] text-[#0B0B0D] flex flex-col justify-between min-h-[280px]"
+                    className="bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#E8E8ED] text-[#0B0B0D] flex flex-col justify-between min-h-[280px] transition-shadow duration-300 hover:shadow-[0_24px_54px_-18px_rgba(11,11,13,0.14)]"
                   >
                     <div>
                       <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#9B3CF5] mb-3">
@@ -919,9 +933,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 4: Beta Lab & Acceso Anticipado (Azul #4F7BFF, col-span-2) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-2 bg-[#4F7BFF] rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] text-[#0B0B0D] flex flex-col lg:flex-row lg:items-center justify-between gap-8 min-h-[280px]"
+                    className="lg:col-span-2 bg-[#4F7BFF] rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] text-[#0B0B0D] flex flex-col lg:flex-row lg:items-center justify-between gap-8 min-h-[280px] transition-shadow duration-300 hover:shadow-[0_24px_54px_-18px_rgba(79,123,255,0.38)]"
                   >
                     <div>
                       <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#0B0B0D]/75 mb-3">
@@ -959,9 +975,11 @@ export function SIP({ onNavigate }: SIPProps) {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                   {/* Card 1: Board Ejecutivo de Arquitectura Continua (Full-width Tinta #0B0B0D) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.01 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-12 bg-[#0B0B0D] rounded-[44px] md:rounded-[50px] p-8 md:p-[48px] text-white border border-[#26262B] overflow-hidden"
+                    className="lg:col-span-12 bg-[#0B0B0D] rounded-[44px] md:rounded-[50px] p-8 md:p-[48px] text-white border border-[#26262B] overflow-hidden transition-shadow duration-300 hover:shadow-[0_28px_64px_-20px_rgba(11,11,13,0.45)]"
                   >
                     <div className="w-20 h-1 rounded-full brand-gradient mb-7" />
 
@@ -1038,9 +1056,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 2: Máxima cobertura (Degradado completo PRISMA) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-4 brand-gradient rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] text-[#0B0B0D] flex flex-col justify-between min-h-[290px]"
+                    className="lg:col-span-4 brand-gradient rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] text-[#0B0B0D] flex flex-col justify-between min-h-[290px] transition-shadow duration-300 hover:shadow-[0_24px_54px_-18px_rgba(255,47,168,0.32)]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-4">
@@ -1063,9 +1083,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 3: Aliado constante (Blanco con borde limpio) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-4 bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#E8E8ED] text-[#0B0B0D] flex flex-col justify-between min-h-[290px]"
+                    className="lg:col-span-4 bg-white rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#E8E8ED] text-[#0B0B0D] flex flex-col justify-between min-h-[290px] transition-shadow duration-300 hover:shadow-[0_24px_54px_-18px_rgba(11,11,13,0.14)]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-4">
@@ -1088,9 +1110,11 @@ export function SIP({ onNavigate }: SIPProps) {
 
                   {/* Card 4: Prioridad Total en Pilotos (Tinta oscura #16161B) */}
                   <motion.div
-                    whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                    whileHover={
+                      shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }
+                    }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-4 bg-[#16161B] rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#26262B] text-white flex flex-col justify-between min-h-[290px]"
+                    className="lg:col-span-4 bg-[#16161B] rounded-[44px] md:rounded-[50px] p-8 md:p-[40px] border border-[#26262B] text-white flex flex-col justify-between min-h-[290px] transition-shadow duration-300 hover:shadow-[0_24px_56px_-18px_rgba(11,11,13,0.45)]"
                   >
                     <div>
                       <span className="block text-[12px] uppercase font-bold tracking-[0.14em] text-[#FFC928] mb-4">
@@ -1174,7 +1198,7 @@ export function SIP({ onNavigate }: SIPProps) {
             </Reveal>
           </div>
 
-          <div className="sip-card-container grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-9 items-stretch max-w-[1260px] mx-auto">
+          <div className="sip-card-container grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-stretch max-w-[1220px] mx-auto">
             {niveles.map((nivel, idx) => {
               const isEssential = nivel.id === 'essential';
               const isFeatured = nivel.id === 'plus';
@@ -1184,162 +1208,74 @@ export function SIP({ onNavigate }: SIPProps) {
                 : isFeatured
                   ? '/ periódicas'
                   : '/ integral';
-              const tierKicker = isEssential
-                ? 'Entrada al ecosistema'
-                : isFeatured
-                  ? 'Mayor demanda'
-                  : 'Cobertura total';
 
               return (
                 <Reveal
                   key={nivel.id}
                   delay={idx * 0.08}
-                  className={`h-full ${isFeatured ? 'z-10 my-4 lg:my-0' : ''}`}
+                  className={`h-full ${isFeatured ? 'z-10 my-3 lg:my-0' : ''}`}
                 >
                   <motion.article
                     whileHover={
                       shouldReduceMotion
                         ? undefined
-                        : { y: isFeatured ? -10 : -5 }
+                        : { y: isFeatured ? -8 : -5, scale: 1.015 }
                     }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className={`relative rounded-[44px] md:rounded-[50px] flex flex-col justify-between h-full transition-all ${
+                    className={`relative rounded-[44px] md:rounded-[50px] p-8 md:p-10 flex flex-col justify-between h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] text-[#0B0B0D] ${
                       isFeatured
-                        ? 'bg-[#9B3CF5] text-white scale-105 p-[56px] border-2 border-[#FF2FA8] ring-4 ring-[#FF2FA8]/15 lg:-translate-y-2 shadow-[0_24px_60px_-16px_rgba(155,60,245,0.28)]'
-                        : isPremium
-                          ? 'bg-[#0B0B0D] text-white border border-[#26262B] hover:border-[#FF2FA8]/50 shadow-[0_18px_45px_-20px_rgba(11,11,13,0.45)] p-7 sm:p-8 md:p-9'
-                          : 'bg-white text-[#0B0B0D] border border-[#DCE4FF] hover:border-[#4F7BFF]/60 shadow-[0_12px_36px_-18px_rgba(79,123,255,0.18)] p-7 sm:p-8 md:p-9'
+                        ? 'bg-white lg:scale-[1.03] lg:-translate-y-2 border-2 border-[#FF2FA8] shadow-[0_24px_60px_-20px_rgba(11,11,13,0.14)] hover:shadow-[0_32px_72px_-18px_rgba(255,47,168,0.22)]'
+                        : 'bg-[#F5F5F7] border border-[#E8E8ED] hover:border-[#0B0B0D]/20 hover:shadow-[0_20px_48px_-20px_rgba(11,11,13,0.12)]'
                     }`}
                   >
                     {isFeatured && (
-                      <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#FF2FA8] text-[#0B0B0D] text-[12px] font-semibold tracking-tight whitespace-nowrap shadow-xs">
+                      <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#FF2FA8] text-[#0B0B0D] text-[12px] font-semibold tracking-tight whitespace-nowrap">
                         Opción recomendada
                       </span>
                     )}
 
                     <div>
-                      {/* Identidad visual diferenciada por plan */}
-                      <div
-                        className={`h-1 rounded-full mb-6 ${
-                          isFeatured
-                            ? 'w-14 bg-white/75'
-                            : isPremium
-                              ? 'w-16 brand-gradient'
-                              : 'w-12 bg-[#4F7BFF]'
-                        }`}
-                      />
-
-                      <div className="flex items-center justify-between gap-3 mb-7">
-                        <div className="flex items-center gap-3.5">
-                          <div
-                            className={`w-11 h-11 rounded-2xl flex items-center justify-center tabular-nums text-sm font-bold shrink-0 ${
-                              isFeatured
-                                ? 'bg-white text-[#9B3CF5]'
-                                : isPremium
-                                  ? 'bg-white/10 text-white border border-white/15'
-                                  : 'bg-[#4F7BFF]/12 text-[#2B5CE6] border border-[#4F7BFF]/25'
-                            }`}
-                          >
-                            {nivel.num}
-                          </div>
-
-                          <div>
-                            <span
-                              className={`block text-[11px] uppercase font-semibold tracking-[0.14em] mb-0.5 ${
-                                isFeatured
-                                  ? 'text-white/80'
-                                  : isPremium
-                                    ? 'text-[#FFC928]'
-                                    : 'text-[#2B5CE6]'
-                              }`}
-                            >
-                              {tierKicker}
-                            </span>
-                            <h3
-                              className={`font-bold tracking-[-0.02em] leading-tight ${
-                                isFeatured
-                                  ? 'text-[26px] md:text-[28px] text-white'
-                                  : isPremium
-                                    ? 'text-[23px] md:text-[25px] text-white'
-                                    : 'text-[23px] md:text-[25px] text-[#0B0B0D]'
-                              }`}
-                            >
-                              {nivel.nombre}
-                            </h3>
-                          </div>
-                        </div>
-                      </div>
+                      <h3 className="text-[26px] md:text-[28px] font-bold tracking-[-0.02em] leading-tight text-[#0B0B0D] text-center mb-5">
+                        {nivel.nombre}
+                      </h3>
 
                       {/* Bloque focal limpio (sin precios inventados) */}
-                      <div className="mb-3 flex flex-wrap items-baseline gap-2">
-                        <span
-                          className={`font-bold tracking-[-0.03em] leading-tight ${
-                            isFeatured
-                              ? 'text-[30px] md:text-[34px] text-white'
-                              : isPremium
-                                ? 'text-[26px] md:text-[30px] text-white'
-                                : 'text-[26px] md:text-[30px] text-[#0B0B0D]'
-                          }`}
-                        >
+                      <div className="mb-3 flex flex-wrap items-baseline justify-center gap-2 text-center">
+                        <span className="text-[28px] md:text-[32px] font-bold tracking-[-0.03em] leading-tight text-[#0B0B0D]">
                           {isEssential
                             ? 'Orientación base'
                             : isFeatured
                               ? 'Asesorías 1 a 1'
                               : 'Dirección continua'}
                         </span>
-                        <span
-                          className={`text-[14px] font-medium ${
-                            isFeatured || isPremium
-                              ? 'text-white/75'
-                              : 'text-[#6E6E73]'
-                          }`}
-                        >
+                        <span className="text-[14px] font-medium text-[#6E6E73]">
                           {stageSub}
                         </span>
                       </div>
 
-                      <p
-                        className={`text-[15px] leading-relaxed ${
-                          isFeatured
-                            ? 'text-white/90'
-                            : isPremium
-                              ? 'text-white/80'
-                              : 'text-[#424245]'
-                        }`}
-                      >
+                      <p className="text-[15px] leading-relaxed text-[#424245] text-center">
                         {nivel.resumen}
                       </p>
 
                       {/* Línea divisoria limpia */}
-                      <div
-                        className={`my-6 md:my-7 border-t ${
-                          isFeatured
-                            ? 'border-white/25'
-                            : isPremium
-                              ? 'border-white/15'
-                              : 'border-[#E8E8ED]'
-                        }`}
-                      />
+                      <div className="my-7 border-t border-[#E8E8ED]" />
 
-                      {/* Lista corta con check estilizado por plan */}
-                      <ul className="flex flex-col gap-3.5 mb-8">
+                      {/* Lista corta minimalista */}
+                      <ul className="flex flex-col gap-3.5 mb-9">
                         {nivel.beneficiosLista.map((beneficio, bIdx) => (
                           <li
                             key={bIdx}
-                            className={`flex items-center gap-3 text-[15px] font-medium ${
-                              isFeatured || isPremium
-                                ? 'text-white'
-                                : 'text-[#0B0B0D]'
-                            }`}
+                            className="flex items-center gap-3 text-[15px] font-medium text-[#0B0B0D]"
                           >
                             <span
-                              className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
-                                isFeatured
-                                  ? 'bg-white text-[#9B3CF5]'
+                              style={{
+                                backgroundColor: isFeatured
+                                  ? 'rgba(155, 60, 245, 0.14)'
                                   : isPremium
-                                    ? 'bg-white/12 text-[#FFC928]'
-                                    : 'bg-[#4F7BFF]/14 text-[#2B5CE6]'
-                              }`}
+                                    ? 'rgba(255, 47, 168, 0.14)'
+                                    : 'rgba(79, 123, 255, 0.14)',
+                              }}
+                              className="w-5 h-5 rounded-md flex items-center justify-center shrink-0 text-[#0B0B0D]"
                             >
                               <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                             </span>
@@ -1362,12 +1298,10 @@ export function SIP({ onNavigate }: SIPProps) {
                         whileTap={
                           shouldReduceMotion ? undefined : { scale: 0.98 }
                         }
-                        className={`w-full px-6 rounded-full font-bold text-[15px] cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap transition-all ${
+                        className={`w-full h-[52px] px-6 rounded-full font-bold text-[15px] cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap transition-all ${
                           isFeatured
-                            ? 'h-[54px] bg-white text-[#0B0B0D]'
-                            : isPremium
-                              ? 'h-[50px] brand-gradient text-[#0B0B0D]'
-                              : 'h-[50px] bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-[#D8D8DF] text-[#0B0B0D]'
+                            ? 'brand-gradient text-[#0B0B0D]'
+                            : 'bg-[#0B0B0D] text-white'
                         }`}
                       >
                         <span>Empezar con {nivel.nombre}</span>
@@ -1382,11 +1316,7 @@ export function SIP({ onNavigate }: SIPProps) {
                             'Solo membresía SIP'
                           )
                         }
-                        className={`py-1 text-[13px] font-medium cursor-pointer transition-colors ${
-                          isFeatured || isPremium
-                            ? 'text-white/80 hover:text-white'
-                            : 'text-[#6E6E73] hover:text-[#0B0B0D]'
-                        }`}
+                        className="py-1 text-[13px] font-medium cursor-pointer transition-colors text-[#6E6E73] hover:text-[#0B0B0D]"
                       >
                         Solo solicitar membresía
                       </button>

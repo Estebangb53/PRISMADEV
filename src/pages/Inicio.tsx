@@ -465,45 +465,22 @@ export function Inicio({ onNavigate }: InicioProps) {
                       : 'bg-[#F5F5F7] border border-[#E8E8ED] text-[#0B0B0D]'
                   }`}
                 >
+                  {tier.featured && (
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[12px] font-semibold bg-[#FF2FA8] text-[#0B0B0D] whitespace-nowrap">
+                      Mejor opción
+                    </span>
+                  )}
+
                   <div>
-                    <div className="flex items-center justify-between gap-3 mb-7">
-                      <div className="flex items-center gap-3.5">
-                        <div
-                          style={
-                            tier.featured
-                              ? undefined
-                              : {
-                                  backgroundColor: tier.isPremium
-                                    ? 'rgba(255, 47, 168, 0.14)'
-                                    : 'rgba(79, 123, 255, 0.14)',
-                                }
-                          }
-                          className={`w-11 h-11 rounded-2xl flex items-center justify-center font-mono text-sm font-bold shrink-0 ${
-                            tier.featured
-                              ? 'bg-white text-[#9B3CF5]'
-                              : 'text-[#0B0B0D]'
-                          }`}
-                        >
-                          {tier.num}
-                        </div>
+                    <h3
+                      className={`text-[26px] md:text-[28px] font-bold tracking-[-0.02em] leading-tight text-center mb-5 ${
+                        tier.featured ? 'text-white' : 'text-[#0B0B0D]'
+                      }`}
+                    >
+                      {tier.nombre}
+                    </h3>
 
-                        <h3
-                          className={`text-[24px] md:text-[26px] font-bold tracking-[-0.02em] leading-tight ${
-                            tier.featured ? 'text-white' : 'text-[#0B0B0D]'
-                          }`}
-                        >
-                          {tier.nombre}
-                        </h3>
-                      </div>
-
-                      {tier.featured && (
-                        <span className="px-3 py-1 rounded-full text-[12px] font-semibold bg-white/15 text-white whitespace-nowrap">
-                          Mejor opción
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mb-3 flex flex-wrap items-baseline gap-2">
+                    <div className="mb-3 flex flex-wrap items-baseline justify-center gap-2 text-center">
                       <span
                         className={`text-[28px] md:text-[32px] font-bold tracking-[-0.03em] leading-tight ${
                           tier.featured ? 'text-white' : 'text-[#0B0B0D]'
@@ -521,7 +498,7 @@ export function Inicio({ onNavigate }: InicioProps) {
                     </div>
 
                     <p
-                      className={`text-[15px] leading-relaxed ${
+                      className={`text-[15px] leading-relaxed text-center ${
                         tier.featured ? 'text-white/85' : 'text-[#424245]'
                       }`}
                     >
