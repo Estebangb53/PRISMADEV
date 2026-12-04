@@ -1222,10 +1222,12 @@ export function SIP({ onNavigate }: SIPProps) {
                         : { y: isFeatured ? -8 : -5, scale: 1.015 }
                     }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className={`relative rounded-[44px] md:rounded-[50px] p-8 md:p-10 flex flex-col justify-between h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] text-[#0B0B0D] ${
+                    className={`relative rounded-[44px] md:rounded-[50px] p-8 md:p-10 flex flex-col justify-between h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] text-[#0B0B0D] backdrop-blur-xl ${
                       isFeatured
-                        ? 'bg-white lg:scale-[1.03] lg:-translate-y-2 border-2 border-[#FF2FA8] shadow-[0_24px_60px_-20px_rgba(11,11,13,0.14)] hover:shadow-[0_32px_72px_-18px_rgba(255,47,168,0.22)]'
-                        : 'bg-[#F5F5F7] border border-[#E8E8ED] hover:border-[#0B0B0D]/20 hover:shadow-[0_20px_48px_-20px_rgba(11,11,13,0.12)]'
+                        ? 'bg-gradient-to-br from-[#FF2FA8]/12 via-white/80 to-[#9B3CF5]/10 lg:scale-[1.03] lg:-translate-y-2 border-2 border-[#FF2FA8] shadow-[0_24px_60px_-20px_rgba(11,11,13,0.14)] hover:shadow-[0_32px_72px_-18px_rgba(255,47,168,0.22)]'
+                        : isPremium
+                          ? 'bg-gradient-to-br from-[#FFB547]/14 via-[#F5F5F7]/75 to-[#FF7A2F]/10 border border-[#E8E8ED]/90 hover:border-[#0B0B0D]/20 hover:shadow-[0_20px_48px_-20px_rgba(11,11,13,0.12)]'
+                          : 'bg-gradient-to-br from-[#4F7BFF]/12 via-[#F5F5F7]/75 to-white/75 border border-[#E8E8ED]/90 hover:border-[#0B0B0D]/20 hover:shadow-[0_20px_48px_-20px_rgba(11,11,13,0.12)]'
                     }`}
                   >
                     {isFeatured && (

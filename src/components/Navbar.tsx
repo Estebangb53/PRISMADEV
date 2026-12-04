@@ -83,8 +83,19 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right: Pink Button "Empezar un proyecto" (44px height) */}
-          <div className="hidden md:flex items-center">
+          {/* Right: Portal SIP + Pink Button "Empezar un proyecto" (44px height) */}
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => handleLinkClick('portal')}
+              className={`h-[44px] px-4 rounded-full text-[13px] font-semibold tracking-tight whitespace-nowrap shrink-0 cursor-pointer transition-colors border ${
+                currentPage === 'portal'
+                  ? 'bg-[#0B0B0D] text-white border-[#0B0B0D]'
+                  : 'bg-[#F5F5F7] text-[#0B0B0D] border-[#E8E8ED] hover:border-[#0B0B0D]/30'
+              }`}
+            >
+              Portal SIP
+            </button>
             <motion.button
               type="button"
               onClick={() => handleLinkClick('contacto')}
@@ -94,7 +105,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                   : { scale: 1.03, filter: 'brightness(1.05)' }
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-              className="h-[44px] px-6 rounded-full bg-[#FF2FA8] text-[#0B0B0D] text-[14px] font-semibold tracking-tight whitespace-nowrap cursor-pointer transition-all"
+              className="h-[44px] px-6 rounded-full bg-[#FF2FA8] text-[#0B0B0D] text-[14px] font-semibold tracking-tight whitespace-nowrap shrink-0 cursor-pointer transition-all"
             >
               Empezar un proyecto
             </motion.button>
@@ -154,7 +165,14 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               ))}
             </div>
 
-            <div className="pt-8 border-t border-[#E8E8ED] flex flex-col gap-4">
+            <div className="pt-8 border-t border-[#E8E8ED] flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => handleLinkClick('portal')}
+                className="w-full h-[50px] rounded-full bg-[#0B0B0D] text-white text-[15px] font-semibold cursor-pointer"
+              >
+                Portal SIP
+              </button>
               <button
                 type="button"
                 onClick={() => handleLinkClick('contacto')}
