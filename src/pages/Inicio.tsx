@@ -7,24 +7,22 @@ import { FranjaCTA } from '../components/FranjaCTA.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { Reveal } from '../components/Reveal.tsx';
 import { CarruselTestimonios } from '../components/CarruselTestimonios.tsx';
+import { HeroLayerVisual } from '../components/HeroLayerVisual.tsx';
 import type { NavigateOptions } from '../App.tsx';
 
 interface InicioProps {
   onNavigate: (page: string, options?: string | NavigateOptions) => void;
 }
 
+const HERO_OVERLAY_IMAGE_SRC =
+  '/assets/aistudio/Gemini_Generated_Image_v9uvxpv9uvxpv9uv_80ce8184.png';
+const HERO_OVERLAY_WEBP_SRC = '/assets/hero-character.webp';
+
 export function Inicio({ onNavigate }: InicioProps) {
   const shouldReduceMotion = useReducedMotion();
 
-  // Word-by-word animation for hero headline
-  const heroWords = [
-    { text: 'Una', gradient: false },
-    { text: 'idea', gradient: false },
-    { text: 'entra.', gradient: false, breakAfter: true },
-    { text: 'Un', gradient: false },
-    { text: 'sistema', gradient: true },
-    { text: 'sale.', gradient: true },
-  ];
+  const heroLineOne = 'UNA IDEA ENTRA.';
+  const heroLineTwoPrefix = 'UN SISTEMA SALE';
 
   const bandasData: BandaItem[] = [
     {
@@ -107,88 +105,157 @@ export function Inicio({ onNavigate }: InicioProps) {
 
   return (
     <div className="w-full bg-white text-[#0B0B0D]">
-      {/* 2. Hero (Fondo blanco, 72 px arriba y 96 abajo) */}
-      <section className="w-full bg-white pt-[72px] pb-[96px]">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 text-left">
-          {/* Etiqueta */}
-          <Reveal delay={0}>
-            <span className="inline-block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73] mb-6">
+      {/* 2. Hero unificado con estética luminosa PRISMA y composición en 3 capas */}
+      <section
+        className="w-full relative overflow-hidden pt-[48px] md:pt-[64px] pb-[88px] border-b border-[#E8E8ED]"
+        style={{
+          background:
+            'radial-gradient(circle at 72% 38%, #FFFFFF 0%, #F5F5F7 58%, #EAECEF 100%)',
+        }}
+      >
+        {/* Textura sutil de estudio */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.025]"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(11,11,13,0.85) 0.75px, transparent 0.75px)',
+            backgroundSize: '4px 4px',
+          }}
+        />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 text-left">
+          {/* Ornamento superior + etiqueta */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-7 md:mb-10">
+            <span className="inline-block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73]">
               Tecnología · Automatización · Diseño
             </span>
-          </Reveal>
 
-          {/* Titular Display XL en dos líneas */}
-          <h1 className="text-[52px] sm:text-[80px] lg:text-[112px] xl:text-[128px] font-bold leading-[0.95] tracking-[-0.045em] text-[#0B0B0D] max-w-6xl">
-            {heroWords.map((word, idx) => (
-              <span key={idx} className="inline-block">
-                <motion.span
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 1, y: 0 }
-                      : { opacity: 0, y: 24 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.6,
-                    delay: idx * 0.09,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`inline-block mr-[0.25em] ${
-                    word.gradient ? 'brand-gradient-text' : ''
-                  }`}
-                >
-                  {word.text}
-                </motion.span>
-                {word.breakAfter && <br className="hidden sm:inline" />}
-              </span>
-            ))}
-          </h1>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 220 20"
+              className="w-[140px] sm:w-[175px] h-5 text-[#0B0B0D]/30"
+              fill="currentColor"
+            >
+              <polygon points="0,6 9,10 0,14" />
+              <line
+                x1="8"
+                y1="10"
+                x2="94"
+                y2="10"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M110 2 L112.6 8 L119 10 L112.6 12 L110 18 L107.4 12 L101 10 L107.4 8 Z"
+                fill="#FF2FA8"
+              />
+              <line
+                x1="126"
+                y1="10"
+                x2="212"
+                y2="10"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+              <polygon points="220,6 211,10 220,14" />
+            </svg>
+          </div>
 
-          {/* Texto de 22 px a 32 px debajo */}
-          <Reveal delay={0.4}>
-            <p className="mt-8 text-[20px] md:text-[22px] leading-[1.4] text-[#424245] max-w-[600px]">
-              Tomamos lo que tu negocio necesita y lo convertimos en software,
-              automatización y diseño que sí se usan.
-            </p>
-          </Reveal>
-
-          {/* Dos botones de 52 px de alto en fila a 40 px debajo */}
-          <Reveal delay={0.5}>
-            <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <motion.button
-                onClick={() => onNavigate('contacto')}
-                whileHover={
-                  shouldReduceMotion
-                    ? undefined
-                    : { scale: 1.03, filter: 'brightness(1.05)' }
-                }
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                className="h-[52px] px-8 rounded-full bg-[#FF2FA8] text-[#0B0B0D] font-semibold text-[17px] cursor-pointer flex items-center justify-center whitespace-nowrap transition-all"
-              >
-                Empezar un proyecto
-              </motion.button>
-
-              <motion.button
-                onClick={() => {
-                  const el = document.getElementById('camino-de-la-luz');
-                  el?.scrollIntoView({ behavior: 'smooth' });
+          {/* Bloque tipográfico en 3 capas (Sólido tinta detrás -> Ilustración 3D quieta en medio -> Contorno al frente) */}
+          <div className="relative">
+            <div className="relative">
+              {/* CAPA 1 (ATRÁS): Titular sólido PRISMA Ink (render inmediato para LCP óptimo en móvil) */}
+              <h1
+                className="relative z-10 font-extrabold uppercase tracking-[-0.048em] leading-[0.9] text-[#0B0B0D] max-w-6xl select-none"
+                style={{
+                  WebkitTextStroke: '1.5px #0B0B0D',
+                  paintOrder: 'stroke fill',
                 }}
-                whileHover={
-                  shouldReduceMotion
-                    ? undefined
-                    : { scale: 1.03, filter: 'brightness(1.05)' }
-                }
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                className="h-[52px] px-8 rounded-full bg-transparent border border-[#0B0B0D] text-[#0B0B0D] font-semibold text-[17px] cursor-pointer flex items-center justify-center whitespace-nowrap transition-all"
               >
-                Ver cómo trabajamos
-              </motion.button>
-            </div>
-          </Reveal>
+                <span className="block text-[clamp(2.35rem,7.8vw,6.9rem)]">
+                  {heroLineOne}
+                </span>
+                <span className="block text-[clamp(2.35rem,7.8vw,6.9rem)] mt-1.5">
+                  {heroLineTwoPrefix}
+                  <span
+                    className="text-[#FF2FA8]"
+                    style={{ WebkitTextStroke: '1.5px #FF2FA8' }}
+                  >
+                    .
+                  </span>
+                </span>
+              </h1>
 
-          {/* Franja editorial inferior para equilibrar el primer pantallazo */}
-          <Reveal delay={0.6}>
-            <div className="mt-16 pt-7 border-t border-[#E8E8ED] grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {/* CAPA 2 (MEDIO): Personaje 3D estático */}
+              <HeroLayerVisual
+                imageSrc={HERO_OVERLAY_IMAGE_SRC}
+                webpSrc={HERO_OVERLAY_WEBP_SRC}
+              />
+
+              {/* CAPA 3 (FRENTE): Contorno nítido cruzando sobre la ilustración */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 right-0 z-30 font-extrabold uppercase tracking-[-0.048em] leading-[0.9] max-w-6xl select-none"
+                style={{
+                  color: 'transparent',
+                  WebkitTextStroke: '1.5px rgba(11, 11, 13, 0.92)',
+                }}
+              >
+                <span className="block text-[clamp(2.35rem,7.8vw,6.9rem)]">
+                  {heroLineOne}
+                </span>
+                <span className="block text-[clamp(2.35rem,7.8vw,6.9rem)] mt-1.5">
+                  {heroLineTwoPrefix}
+                  <span style={{ WebkitTextStroke: '1.5px #FF2FA8' }}>.</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <p className="relative z-30 mt-6 sm:mt-12 text-[18px] sm:text-[19px] md:text-[22px] font-normal leading-[1.45] text-[#424245] max-w-[540px]">
+            Tomamos lo que tu negocio necesita y lo convertimos en software,
+            automatización y diseño que sí se usan.
+          </p>
+
+          <div className="relative z-30 mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <motion.button
+              onClick={() => onNavigate('contacto')}
+              whileHover={
+                shouldReduceMotion
+                  ? undefined
+                  : { scale: 1.03, filter: 'brightness(1.05)' }
+              }
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              className="h-[52px] px-8 rounded-full bg-[#FF2FA8] text-[#0B0B0D] font-semibold text-[16px] cursor-pointer flex items-center justify-center whitespace-nowrap transition-all"
+            >
+              Empezar un proyecto
+            </motion.button>
+
+            <motion.button
+              onClick={() => {
+                const el = document.getElementById('camino-de-la-luz');
+                el?.scrollIntoView({
+                  behavior:
+                    typeof window !== 'undefined' && window.innerWidth < 768
+                      ? 'auto'
+                      : 'smooth',
+                });
+              }}
+              whileHover={
+                shouldReduceMotion
+                  ? undefined
+                  : { scale: 1.03, filter: 'brightness(1.02)' }
+              }
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              className="h-[52px] px-8 rounded-full bg-white hover:bg-[#F5F5F7] border border-[#0B0B0D]/15 text-[#0B0B0D] font-semibold text-[16px] cursor-pointer flex items-center justify-center whitespace-nowrap transition-all"
+            >
+              Ver cómo trabajamos
+            </motion.button>
+          </div>
+
+          {/* Franja editorial inferior */}
+          <div className="relative z-30 mt-12 sm:mt-16 pt-7 border-t border-[#0B0B0D]/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
               <button
                 type="button"
                 onClick={() => onNavigate('sip')}
@@ -252,7 +319,6 @@ export function Inicio({ onNavigate }: InicioProps) {
                 </span>
               </button>
             </div>
-          </Reveal>
         </div>
       </section>
 
@@ -260,7 +326,7 @@ export function Inicio({ onNavigate }: InicioProps) {
       <Cinta />
 
       {/* 4. Lo que hacemos (Fondo blanco, 120 px espacio arriba) */}
-      <section className="w-full bg-white pt-[120px] pb-0">
+      <section className="mobile-offscreen-auto w-full bg-white pt-[100px] md:pt-[120px] pb-0">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 mb-12 md:mb-16">
           <Reveal>
             <span className="block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73] mb-4">
@@ -283,7 +349,7 @@ export function Inicio({ onNavigate }: InicioProps) {
       </section>
 
       {/* 5. Manifiesto (Fondo #F5F5F7, 140 px arriba y abajo) */}
-      <section className="w-full bg-[#F5F5F7] py-[140px]">
+      <section className="mobile-offscreen-auto w-full bg-[#F5F5F7] py-[110px] md:py-[140px]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
           <Reveal>
             <h2 className="text-[56px] sm:text-[96px] md:text-[140px] lg:text-[176px] font-bold leading-[0.9] tracking-[-0.05em] text-[#0B0B0D] mb-8">
@@ -341,7 +407,7 @@ export function Inicio({ onNavigate }: InicioProps) {
       {/* 6. El camino de la luz (Fondo blanco, 140 px arriba y abajo) */}
       <section
         id="camino-de-la-luz"
-        className="w-full bg-white py-[140px]"
+        className="mobile-offscreen-auto w-full bg-white py-[110px] md:py-[140px]"
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
           <Reveal>
@@ -355,31 +421,24 @@ export function Inicio({ onNavigate }: InicioProps) {
           {/* Cuatro columnas con línea superior de 4 px, una de cada color */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
             {caminoPasos.map((paso, index) => (
-              <Reveal key={paso.num} delay={index * 0.1}>
+              <Reveal key={paso.num} delay={index * 0.08}>
                 <div
                   style={{ borderTopColor: paso.color }}
                   className="pt-6 border-t-4 flex flex-col justify-between h-full"
                 >
                   <div>
-                    {/* Numeral de 120 px solo con contorno del mismo color rellenándose al entrar */}
+                    {/* Numeral de 120 px con color directo de marca para evitar repintado por scroll en móvil */}
                     <div className="mb-4">
-                      <motion.span
-                        initial={{ color: 'transparent' }}
-                        whileInView={{ color: paso.color }}
-                        viewport={{ once: true }}
-                        transition={{
-                          duration: 0.4,
-                          delay: index * 0.1,
-                          ease: 'easeInOut',
-                        }}
+                      <span
                         style={{
-                          WebkitTextStroke: `3px ${paso.color}`,
+                          color: paso.color,
+                          WebkitTextStroke: `2px ${paso.color}`,
                           paintOrder: 'stroke fill',
                         }}
                         className="text-[80px] md:text-[120px] font-bold leading-none select-none tracking-tighter"
                       >
                         {paso.num}
-                      </motion.span>
+                      </span>
                     </div>
 
                     <h3 className="text-[24px] md:text-[26px] font-bold tracking-tight text-[#0B0B0D] mb-3">
@@ -398,7 +457,7 @@ export function Inicio({ onNavigate }: InicioProps) {
       </section>
 
       {/* 7. Proyectos (Fondo #F5F5F7, 140 px arriba y abajo) */}
-      <section className="w-full bg-[#F5F5F7] py-[140px]">
+      <section className="mobile-offscreen-auto w-full bg-[#F5F5F7] py-[110px] md:py-[140px]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
           <Reveal>
             <h2 className="text-[40px] md:text-[80px] font-bold leading-[1] tracking-[-0.04em] text-[#0B0B0D] mb-14 md:mb-16">
@@ -444,7 +503,7 @@ export function Inicio({ onNavigate }: InicioProps) {
       </section>
 
       {/* 8. Sistema Integral PRISMA - SIP (Minimalista y limpio sobre blanco, con Plus en morado sólido) */}
-      <section className="w-full bg-white py-[110px] md:py-[130px]">
+      <section className="mobile-offscreen-auto w-full bg-white py-[96px] md:py-[130px]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
           <div className="text-center max-w-[700px] mx-auto mb-14 md:mb-16">
             <Reveal>

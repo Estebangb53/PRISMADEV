@@ -108,6 +108,7 @@ export function CarruselTestimonios() {
     if (isPaused || shouldReduceMotion) return;
 
     const timer = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setDirection(1);
       setActiveIndex((prev) => (prev + 1) % total);
     }, 7000);
@@ -134,7 +135,7 @@ export function CarruselTestimonios() {
   return (
     <section
       aria-label="Testimonios de clientes"
-      className="w-full bg-[#F5F5F7] py-[110px] md:py-[130px]"
+      className="mobile-offscreen-auto w-full bg-[#F5F5F7] py-[96px] md:py-[130px]"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         {/* Encabezado con controles sutiles del carrusel */}
@@ -191,18 +192,18 @@ export function CarruselTestimonios() {
                 initial={
                   shouldReduceMotion
                     ? { opacity: 1 }
-                    : { opacity: 0, x: direction * 20 }
+                    : { opacity: 0, x: direction * 12 }
                 }
                 animate={{ opacity: 1, x: 0 }}
                 exit={
                   shouldReduceMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, x: direction * -20 }
+                    : { opacity: 0, x: direction * -12 }
                 }
                 transition={
                   shouldReduceMotion
                     ? { duration: 0 }
-                    : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+                    : { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
                 }
                 className="bg-white rounded-[44px] md:rounded-[50px] border border-[#E8E8ED] p-8 sm:p-10 md:p-14"
               >

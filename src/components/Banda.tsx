@@ -32,7 +32,7 @@ export function Banda({ item }: BandaProps) {
   return (
     <div
       style={{ backgroundColor: item.colorBg }}
-      className={`w-full overflow-hidden transition-[filter] duration-300 hover:brightness-105 ${textColor}`}
+      className={`w-full overflow-hidden md:transition-[filter] md:duration-300 md:hover:brightness-105 ${textColor}`}
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-7 md:py-9">
         <button
@@ -71,7 +71,7 @@ export function Banda({ item }: BandaProps) {
                 transition={
                   shouldReduceMotion
                     ? { duration: 0 }
-                    : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+                    : { duration: 0.24, ease: [0.16, 1, 0.3, 1] }
                 }
                 className="inline-block"
               >
@@ -88,18 +88,18 @@ export function Banda({ item }: BandaProps) {
               initial={
                 shouldReduceMotion
                   ? { opacity: 1, height: 'auto' }
-                  : { opacity: 0, height: 0, y: -14 }
+                  : { opacity: 0, height: 0 }
               }
-              animate={{ opacity: 1, height: 'auto', y: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
               exit={
                 shouldReduceMotion
                   ? { opacity: 0, height: 0 }
-                  : { opacity: 0, height: 0, y: -14 }
+                  : { opacity: 0, height: 0 }
               }
               transition={
                 shouldReduceMotion
                   ? { duration: 0 }
-                  : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+                  : { duration: 0.26, ease: [0.16, 1, 0.3, 1] }
               }
               className="overflow-hidden pt-6"
             >

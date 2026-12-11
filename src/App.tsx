@@ -144,7 +144,13 @@ export default function App() {
       window.history.pushState({ page: target }, '', nextPath);
     }
     setCurrentPage(target);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const prefersInstant =
+      shouldReduceMotion ||
+      (typeof window !== 'undefined' && window.innerWidth < 768);
+    window.scrollTo({
+      top: 0,
+      behavior: prefersInstant ? 'auto' : 'smooth',
+    });
   };
 
   return (
@@ -156,7 +162,7 @@ export default function App() {
         {/* Sticky Top Navbar */}
         <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
 
-        {/* Main page view with 350ms fade transition */}
+        {/* Main page view with snappy GPU-friendly fade transition */}
         <main className="grow w-full relative">
           <Suspense fallback={<PageSuspenseFallback />}>
             <AnimatePresence mode="wait">
@@ -166,7 +172,7 @@ export default function App() {
                 animate={{ opacity: 1 }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
                 transition={{
-                  duration: shouldReduceMotion ? 0 : 0.35,
+                  duration: shouldReduceMotion ? 0 : 0.18,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className="w-full"
