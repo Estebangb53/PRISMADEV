@@ -4,9 +4,11 @@ import { EtiquetaEstado } from '../components/EtiquetaEstado.tsx';
 import { FranjaCTA } from '../components/FranjaCTA.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { Reveal } from '../components/Reveal.tsx';
+import { CarruselTestimonios } from '../components/CarruselTestimonios.tsx';
+import type { NavigateOptions } from '../App.tsx';
 
 interface ProyectosProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: string, options?: string | NavigateOptions) => void;
 }
 
 export function Proyectos({ onNavigate }: ProyectosProps) {
@@ -348,7 +350,12 @@ export function Proyectos({ onNavigate }: ProyectosProps) {
         </div>
       </section>
 
-      {/* 4. Franja final con degradado */}
+      {/* 4. Casos de éxito y métricas reales en Colombia */}
+      <CarruselTestimonios
+        onStartProject={(interest) => onNavigate('contacto', { interest })}
+      />
+
+      {/* 5. Franja final con degradado */}
       <FranjaCTA
         layout="row"
         title="¿Tienes un proyecto en mente?"

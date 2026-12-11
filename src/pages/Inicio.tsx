@@ -730,8 +730,10 @@ export function Inicio({ onNavigate }: InicioProps) {
         </div>
       </section>
 
-      {/* 9. Testimonios de Clientes (Fondo #F5F5F7, carrusel sutil de casos de éxito) */}
-      <CarruselTestimonios />
+      {/* 9. Testimonios de Clientes en Colombia */}
+      <CarruselTestimonios
+        onStartProject={(interest) => onNavigate('contacto', { interest })}
+      />
 
       {/* 10. Franja final con degradado */}
       <FranjaCTA
