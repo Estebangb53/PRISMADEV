@@ -2,5 +2,5 @@
   "name": "PRISMA - Tecnología, Automatización y Diseño",
   "description": "PRISMA convierte procesos e ideas de negocios en soluciones digitales en Colombia.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

@@ -12,15 +12,17 @@ interface ProyectosProps {
 export function Proyectos({ onNavigate }: ProyectosProps) {
   const shouldReduceMotion = useReducedMotion();
 
-  // Filter chips in the hero (interactive highlighting)
-  const [selectedChip, setSelectedChip] = useState<string | null>(null);
-  const chips = [
-    'Concepto',
-    'Prototipo',
-    'En desarrollo',
-    'Piloto',
-    'En producción',
-  ];
+  // Filter chips in the hero (real filtering matching card stages)
+  const [selectedChip, setSelectedChip] = useState<string>('Todos');
+  const chips = ['Todos', 'Concepto', 'En desarrollo', 'En construcción'];
+
+  const showPos =
+    selectedChip === 'Todos' || selectedChip === 'En desarrollo';
+  const showChat = selectedChip === 'Todos' || selectedChip === 'Concepto';
+  const showOs =
+    selectedChip === 'Todos' || selectedChip === 'En construcción';
+  const showConsultorios =
+    selectedChip === 'Todos' || selectedChip === 'Concepto';
 
   // Subtle 8s loop micro-animation cycle
   const [stepCycle, setStepCycle] = useState(0);
@@ -46,7 +48,7 @@ export function Proyectos({ onNavigate }: ProyectosProps) {
             </h1>
           </Reveal>
 
-          {/* Chips de borde fino y 14 px a 40 px debajo */}
+          {/* Chips de filtro funcional */}
           <Reveal delay={0.2}>
             <div className="mt-10 flex flex-wrap gap-2.5 sm:gap-3">
               {chips.map((chip) => {
@@ -56,9 +58,15 @@ export function Proyectos({ onNavigate }: ProyectosProps) {
                     key={chip}
                     type="button"
                     onClick={() =>
-                      setSelectedChip(selectedChip === chip ? null : chip)
+                      setSelectedChip(
+                        chip === 'Todos'
+                          ? 'Todos'
+                          : isSelected
+                            ? 'Todos'
+                            : chip
+                      )
                     }
-                    className={`px-4 py-2 rounded-full border text-[14px] font-medium tracking-tight cursor-pointer transition-all duration-200 select-none ${
+                    className={`px-4 py-2 rounded-full border text-[14px] font-medium tracking-tight cursor-pointer transition-all duration-200 select-none whitespace-nowrap shrink-0 ${
                       isSelected
                         ? 'border-[#0B0B0D] bg-[#0B0B0D] text-white'
                         : 'border-[#E8E8ED] bg-white text-[#6E6E73] hover:border-[#0B0B0D] hover:text-[#0B0B0D]'
@@ -79,6 +87,7 @@ export function Proyectos({ onNavigate }: ProyectosProps) {
           {/* 3 columnas iguales, 3 filas de 310 px (~640 px para 2 filas), 20 px separación */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* POS (columnas 1 a 2, filas 1 a 2, azul, texto tinta) */}
+            {showPos && (
             <motion.div
               whileHover={shouldReduceMotion ? undefined : { y: -8 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -176,8 +185,10 @@ export function Proyectos({ onNavigate }: ProyectosProps) {
                 </div>
               </div>
             </motion.div>
+            )}
 
             {/* Chat (columna 3, filas 1 a 2, rosa, texto tinta) */}
+            {showChat && (
             <motion.div
               whileHover={shouldReduceMotion ? undefined : { y: -8 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -237,8 +248,10 @@ export function Proyectos({ onNavigate }: ProyectosProps) {
                 </motion.div>
               </div>
             </motion.div>
+            )}
 
             {/* OS (columnas 1 a 2, fila 3, morado, texto blanco) */}
+            {showOs && (
             <motion.div
               whileHover={shouldReduceMotion ? undefined : { y: -8 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -295,8 +308,10 @@ export function Proyectos({ onNavigate }: ProyectosProps) {
                 </motion.div>
               </div>
             </motion.div>
+            )}
 
             {/* Consultorios (columna 3, fila 3, amarillo, texto tinta, título 42 px) */}
+            {showConsultorios && (
             <motion.div
               whileHover={shouldReduceMotion ? undefined : { y: -8 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -321,6 +336,7 @@ export function Proyectos({ onNavigate }: ProyectosProps) {
                 <span>Arquitectura de turnos y agenda</span>
               </div>
             </motion.div>
+            )}
           </div>
 
           {/* Debajo de la cuadrícula a 28 px: nota de 14 px en gris */}

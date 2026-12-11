@@ -10,14 +10,20 @@ import {
   adminUpdateMember,
   adminUpdateProject,
   adminUpdateRedemptionStatus,
+  createLead,
   createUpgradeContractForMember,
   getAdminOverview,
   getMemberDashboard,
   redeemSipBenefit,
   requestMemberProject,
   signContractAndActivateMember,
+  updateOwnMemberProfile,
 } from './src/db/portal.ts';
 import { requireAdmin, requireAuth } from './src/middleware/auth.ts';
+import {
+  askPortalProjectAssistant,
+  type AssistantTurn,
+} from './src/lib/portal-assistant.ts';
 import type {
   ContractStatus,
   MemberRole,
@@ -76,11 +82,96 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  app.post('/api/leads', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const {
+        nombre,
+        negocio,
+        correo,
+        telefono,
+        tipoSolucion,
+        sipTier,
+        horizonte,
+        mensaje,
+      } = req.body ?? {};
+
+      if (typeof nombre !== 'string' || nombre.trim().length < 2) {
+        res.status(400).json({ message: 'El nombre completo es obligatorio.' });
+        return;
+      }
+
+      if (typeof correo !== 'string' || !isValidEmail(correo.trim())) {
+        res.status(400).json({ message: 'Ingresa un correo electrónico válido.' });
+        return;
+      }
+
+      const safeSolution =
+        typeof tipoSolucion === 'string' && tipoSolucion.trim()
+          ? tipoSolucion.trim().slice(0, 120)
+          : 'Software a medida';
+
+      const created = await createLead({
+        fullName: nombre.slice(0, 140),
+        companyName: typeof negocio === 'string' ? negocio.slice(0, 160) : '',
+        email: correo.slice(0, 180),
+        phone: typeof telefono === 'string' ? telefono.slice(0, 60) : '',
+        solutionType: safeSolution,
+        sipTier: typeof sipTier === 'string' ? sipTier.slice(0, 60) : 'Sin membresía',
+        horizon: typeof horizonte === 'string' ? horizonte.slice(0, 60) : 'Por definir',
+        message: typeof mensaje === 'string' ? mensaje.slice(0, 3000) : '',
+      });
+
+      res.status(201).json({
+        lead: {
+          id: created.id,
+          createdAt: created.createdAt,
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
+
   app.get(
     '/api/me',
     requireAuth,
     (req: Request, res: Response) => {
       res.json({ member: req.member });
+    }
+  );
+
+  app.patch(
+    '/api/me/profile',
+    requireAuth,
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const { fullName, companyName, documentId, phone } = req.body ?? {};
+
+        if (typeof fullName !== 'string' || fullName.trim().length < 2) {
+          res.status(400).json({
+            message: 'Ingresa tu nombre completo (mínimo 2 caracteres).',
+          });
+          return;
+        }
+
+        const updated = await updateOwnMemberProfile(req.member!.id, {
+          fullName: fullName.slice(0, 140),
+          companyName:
+            typeof companyName === 'string' ? companyName.slice(0, 160) : '',
+          documentId:
+            typeof documentId === 'string' ? documentId.slice(0, 60) : '',
+          phone: typeof phone === 'string' ? phone.slice(0, 60) : '',
+        });
+
+        if (!updated) {
+          res.status(404).json({ message: 'Perfil no encontrado.' });
+          return;
+        }
+
+        res.json({ member: updated });
+      } catch (error) {
+        next(error);
+      }
     }
   );
 
@@ -232,7 +323,8 @@ async function startServer() {
           return;
         }
 
-        const { title, category, summary, sipBenefitApplied } = req.body ?? {};
+        const { title, category, summary, sipBenefitApplied, milestoneTitles } =
+          req.body ?? {};
         if (
           typeof title !== 'string' ||
           title.trim().length < 3 ||
@@ -255,6 +347,14 @@ async function startServer() {
           return;
         }
 
+        const sanitizedMilestones = Array.isArray(milestoneTitles)
+          ? milestoneTitles
+              .filter((item): item is string => typeof item === 'string')
+              .map((item) => item.trim().slice(0, 140))
+              .filter(Boolean)
+              .slice(0, 6)
+          : undefined;
+
         const project = await requestMemberProject({
           memberId: req.member!.id,
           title,
@@ -264,6 +364,7 @@ async function startServer() {
             typeof sipBenefitApplied === 'string'
               ? sipBenefitApplied.slice(0, 120)
               : 'Beneficio de asociado SIP',
+          milestoneTitles: sanitizedMilestones,
         });
 
         res.status(201).json({ project });
@@ -310,6 +411,60 @@ async function startServer() {
 
         res.status(201).json(result);
       } catch (error) {
+        next(error);
+      }
+    }
+  );
+
+  app.post(
+    '/api/portal/assistant',
+    requireAuth,
+    async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const { question, history } = req.body ?? {};
+        if (
+          typeof question !== 'string' ||
+          question.trim().length < 2 ||
+          question.trim().length > 1200
+        ) {
+          res.status(400).json({
+            message: 'Escribe una pregunta breve (entre 2 y 1200 caracteres).',
+          });
+          return;
+        }
+
+        const safeHistory: AssistantTurn[] = Array.isArray(history)
+          ? history
+              .filter(
+                (item): item is AssistantTurn =>
+                  Boolean(item) &&
+                  (item.role === 'user' || item.role === 'model') &&
+                  typeof item.text === 'string'
+              )
+              .slice(-8)
+          : [];
+
+        const answer = await askPortalProjectAssistant({
+          memberId: req.member!.id,
+          question,
+          history: safeHistory,
+        });
+
+        res.json({ answer });
+      } catch (error) {
+        const statusCode =
+          typeof (error as { statusCode?: number })?.statusCode === 'number'
+            ? (error as { statusCode: number }).statusCode
+            : null;
+        if (statusCode) {
+          res.status(statusCode).json({
+            message:
+              error instanceof Error
+                ? error.message
+                : 'No fue posible consultar al asistente.',
+          });
+          return;
+        }
         next(error);
       }
     }

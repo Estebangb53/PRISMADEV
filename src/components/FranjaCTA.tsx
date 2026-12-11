@@ -28,7 +28,8 @@ export function FranjaCTA({
     if (onButtonClick) {
       onButtonClick();
     } else {
-      window.location.hash = '#contacto';
+      window.history.pushState({ page: 'contacto' }, '', '/contacto');
+      window.dispatchEvent(new PopStateEvent('popstate'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };

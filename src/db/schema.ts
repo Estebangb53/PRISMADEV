@@ -89,6 +89,19 @@ export const projectMilestones = pgTable('project_milestones', {
   sortOrder: integer('sort_order').notNull().default(0),
 });
 
+export const leads = pgTable('leads', {
+  id: serial('id').primaryKey(),
+  fullName: text('full_name').notNull(),
+  companyName: text('company_name').notNull().default(''),
+  email: text('email').notNull(),
+  phone: text('phone').notNull().default(''),
+  solutionType: text('solution_type').notNull(),
+  sipTier: text('sip_tier').notNull().default('Sin membresía'),
+  horizon: text('horizon').notNull().default('Por definir'),
+  message: text('message').notNull().default(''),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
 export const membersRelations = relations(members, ({ many }) => ({
   contracts: many(contracts),
   benefitRedemptions: many(benefitRedemptions),

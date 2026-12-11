@@ -185,6 +185,74 @@ export function Inicio({ onNavigate }: InicioProps) {
               </motion.button>
             </div>
           </Reveal>
+
+          {/* Franja editorial inferior para equilibrar el primer pantallazo */}
+          <Reveal delay={0.6}>
+            <div className="mt-16 pt-7 border-t border-[#E8E8ED] grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <button
+                type="button"
+                onClick={() => onNavigate('sip')}
+                className="group text-left flex items-center justify-between gap-4 cursor-pointer"
+              >
+                <div>
+                  <span className="block text-[12px] font-semibold text-[#6E6E73] mb-0.5">
+                    Membresías
+                  </span>
+                  <span className="text-[15px] font-bold text-[#0B0B0D] group-hover:text-[#FF2FA8] transition-colors">
+                    Sistema Integral PRISMA (SIP)
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="text-[#6E6E73] group-hover:text-[#0B0B0D] group-hover:translate-x-1 transition-all"
+                >
+                  →
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('portal')}
+                className="group text-left flex items-center justify-between gap-4 cursor-pointer"
+              >
+                <div>
+                  <span className="block text-[12px] font-semibold text-[#6E6E73] mb-0.5">
+                    Asociados
+                  </span>
+                  <span className="text-[15px] font-bold text-[#0B0B0D] group-hover:text-[#FF2FA8] transition-colors">
+                    Portal de contratos y beneficios
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="text-[#6E6E73] group-hover:text-[#0B0B0D] group-hover:translate-x-1 transition-all"
+                >
+                  →
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('proyectos')}
+                className="group text-left flex items-center justify-between gap-4 cursor-pointer"
+              >
+                <div>
+                  <span className="block text-[12px] font-semibold text-[#6E6E73] mb-0.5">
+                    Portafolio
+                  </span>
+                  <span className="text-[15px] font-bold text-[#0B0B0D] group-hover:text-[#FF2FA8] transition-colors">
+                    Sistemas y prototipos en marcha
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="text-[#6E6E73] group-hover:text-[#0B0B0D] group-hover:translate-x-1 transition-all"
+                >
+                  →
+                </span>
+              </button>
+            </div>
+          </Reveal>
         </div>
       </section>
 

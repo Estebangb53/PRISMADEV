@@ -1,8 +1,9 @@
-import { and, asc, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { db } from './index.ts';
 import {
   benefitRedemptions,
   contracts,
+  leads,
   members,
   projectMilestones,
   projects,
@@ -20,8 +21,6 @@ import {
   type SipTier,
 } from '../lib/sip-catalog.ts';
 
-const DEFAULT_ADMIN_EMAIL = 'estebangranadosbotia@gmail.com';
-
 let seedPromise: Promise<void> | null = null;
 
 export function getConfiguredAdminEmails(): Set<string> {
@@ -29,7 +28,7 @@ export function getConfiguredAdminEmails(): Set<string> {
     .split(',')
     .map((entry) => entry.trim().toLowerCase())
     .filter(Boolean);
-  return new Set([DEFAULT_ADMIN_EMAIL, ...configured]);
+  return new Set(configured);
 }
 
 function buildFolio(): string {
@@ -301,14 +300,12 @@ export async function redeemSipBenefit(params: {
     const existing = await db.query.benefitRedemptions.findFirst({
       where: and(
         eq(benefitRedemptions.memberId, params.memberId),
-        eq(benefitRedemptions.benefitId, params.benefitId)
+        eq(benefitRedemptions.benefitId, params.benefitId),
+        inArray(benefitRedemptions.status, ['solicitado', 'activo'])
       ),
     });
 
-    if (
-      existing &&
-      (existing.status === 'solicitado' || existing.status === 'activo')
-    ) {
+    if (existing) {
       return { error: 'already_active' as const };
     }
 
@@ -337,6 +334,7 @@ export async function requestMemberProject(params: {
   category: string;
   summary: string;
   sipBenefitApplied: string;
+  milestoneTitles?: string[];
 }) {
   try {
     return await db.transaction(async (tx) => {
@@ -353,26 +351,28 @@ export async function requestMemberProject(params: {
         })
         .returning();
 
-      await tx.insert(projectMilestones).values([
-        {
+      const customMilestones = (params.milestoneTitles ?? [])
+        .map((m) => m.trim())
+        .filter(Boolean)
+        .slice(0, 6);
+
+      const resolvedMilestones =
+        customMilestones.length > 0
+          ? customMilestones
+          : [
+              'Kickoff técnico y definición de alcance SIP',
+              'Propuesta de arquitectura y diseño de interfaz',
+              'Construcción, pruebas y despliegue a producción',
+            ];
+
+      await tx.insert(projectMilestones).values(
+        resolvedMilestones.map((title, index) => ({
           projectId: createdProject.id,
-          title: 'Kickoff técnico y definición de alcance SIP',
+          title,
           completed: false,
-          sortOrder: 1,
-        },
-        {
-          projectId: createdProject.id,
-          title: 'Propuesta de arquitectura y diseño de interfaz',
-          completed: false,
-          sortOrder: 2,
-        },
-        {
-          projectId: createdProject.id,
-          title: 'Construcción, pruebas y despliegue a producción',
-          completed: false,
-          sortOrder: 3,
-        },
-      ]);
+          sortOrder: index + 1,
+        }))
+      );
 
       return createdProject;
     });
@@ -610,6 +610,44 @@ export async function adminUpdateMember(
   }
 }
 
+export async function updateOwnMemberProfile(
+  memberId: number,
+  updates: {
+    fullName: string;
+    companyName: string;
+    documentId: string;
+    phone: string;
+  }
+) {
+  try {
+    const existing = await db.query.members.findFirst({
+      where: eq(members.id, memberId),
+    });
+    if (!existing) {
+      return null;
+    }
+
+    const [updated] = await db
+      .update(members)
+      .set({
+        fullName: updates.fullName.trim() || existing.fullName,
+        companyName: updates.companyName.trim(),
+        documentId: updates.documentId.trim(),
+        phone: updates.phone.trim(),
+        updatedAt: new Date(),
+      })
+      .where(eq(members.id, memberId))
+      .returning();
+
+    return updated;
+  } catch (error) {
+    console.error('Error updating own member profile:', error);
+    throw new Error('No fue posible guardar tus datos de suscripción.', {
+      cause: error,
+    });
+  }
+}
+
 export async function adminIssueContract(params: {
   memberId: number;
   sipTier: SipTier;
@@ -834,6 +872,40 @@ export async function adminUpdateRedemptionStatus(
   } catch (error) {
     console.error('Error updating benefit redemption:', error);
     throw new Error('No fue posible actualizar el estado del beneficio.', {
+      cause: error,
+    });
+  }
+}
+
+export async function createLead(params: {
+  fullName: string;
+  companyName?: string;
+  email: string;
+  phone?: string;
+  solutionType: string;
+  sipTier?: string;
+  horizon?: string;
+  message?: string;
+}) {
+  try {
+    const [created] = await db
+      .insert(leads)
+      .values({
+        fullName: params.fullName.trim(),
+        companyName: (params.companyName ?? '').trim(),
+        email: params.email.trim().toLowerCase(),
+        phone: (params.phone ?? '').trim(),
+        solutionType: params.solutionType.trim(),
+        sipTier: (params.sipTier ?? 'Sin membresía').trim(),
+        horizon: (params.horizon ?? 'Por definir').trim(),
+        message: (params.message ?? '').trim(),
+      })
+      .returning();
+
+    return created;
+  } catch (error) {
+    console.error('Error creating lead:', error);
+    throw new Error('No fue posible registrar tu solicitud de proyecto.', {
       cause: error,
     });
   }

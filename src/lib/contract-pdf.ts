@@ -1,4 +1,3 @@
-import { jsPDF } from 'jspdf';
 import { SIP_TIERS, type SipTier } from './sip-catalog.ts';
 
 export interface PrintableContractData {
@@ -16,7 +15,10 @@ export interface PrintableContractData {
   documentId: string;
 }
 
-export function downloadVirtualContractPdf(data: PrintableContractData): void {
+export async function downloadVirtualContractPdf(
+  data: PrintableContractData
+): Promise<void> {
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',

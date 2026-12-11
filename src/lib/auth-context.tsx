@@ -12,7 +12,12 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { auth, googleAuthProvider } from './firebase.ts';
+import { auth, googleAuthProvider, isFirebaseConfigured } from './firebase.ts';
+import {
+  buildApiUrl,
+  buildAuthHeaders,
+  getApiCredentialsMode,
+} from './api.ts';
 import type { MemberRole, SipTier } from './sip-catalog.ts';
 
 export interface MemberProfile {
@@ -46,11 +51,10 @@ async function requestSessionProfile(
   forceRefresh = false
 ): Promise<Response> {
   const token = await user.getIdToken(forceRefresh);
-  return fetch('/api/me', {
-    credentials: 'same-origin',
-    headers: {
-      'X-Firebase-Auth': token,
-    },
+  const targetUrl = buildApiUrl('/api/me');
+  return fetch(targetUrl, {
+    credentials: getApiCredentialsMode(targetUrl),
+    headers: buildAuthHeaders(token),
   });
 }
 
@@ -155,6 +159,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!auth || !isFirebaseConfigured) {
+      setLoading(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setFirebaseUser(user);
       void fetchMemberProfile(user);
@@ -164,6 +172,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     setAuthError(null);
+    if (!auth || !isFirebaseConfigured) {
+      setAuthError(
+        'Configura las variables de entorno de autenticación para habilitar el acceso.'
+      );
+      return;
+    }
     try {
       await signInWithPopup(auth, googleAuthProvider);
     } catch (error) {
@@ -176,30 +190,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     setAuthError(null);
-    await signOut(auth);
+    if (auth) {
+      await signOut(auth);
+    }
     setMember(null);
     setUnregisteredEmail(null);
   }, []);
 
   const refreshProfile = useCallback(async () => {
-    await fetchMemberProfile(auth.currentUser);
+    await fetchMemberProfile(auth?.currentUser ?? null);
   }, [fetchMemberProfile]);
 
   const authFetch = useCallback(
     async (input: string, init: RequestInit = {}) => {
-      const currentUser = auth.currentUser;
+      const currentUser = auth?.currentUser;
       if (!currentUser) {
         throw new Error('Debes iniciar sesión primero.');
       }
       const token = await currentUser.getIdToken();
-      const headers = new Headers(init.headers);
-      headers.set('X-Firebase-Auth', token);
+      const targetUrl = buildApiUrl(input);
+      const headers = buildAuthHeaders(token, init.headers);
       if (init.body && !headers.has('Content-Type')) {
         headers.set('Content-Type', 'application/json');
       }
-      return fetch(input, {
+      return fetch(targetUrl, {
         ...init,
-        credentials: 'same-origin',
+        credentials: getApiCredentialsMode(targetUrl),
         headers,
       });
     },

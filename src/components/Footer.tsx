@@ -13,7 +13,9 @@ export function Footer({ onNavigate, className = '' }: FooterProps) {
     if (onNavigate) {
       onNavigate(id);
     } else {
-      window.location.hash = `#${id}`;
+      const nextPath = id === 'inicio' ? '/' : `/${id}`;
+      window.history.pushState({ page: id }, '', nextPath);
+      window.dispatchEvent(new PopStateEvent('popstate'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -55,6 +57,7 @@ export function Footer({ onNavigate, className = '' }: FooterProps) {
                 { id: 'inicio', label: 'Inicio' },
                 { id: 'soluciones', label: 'Soluciones' },
                 { id: 'sip', label: 'SIP · Membresías' },
+                { id: 'portal', label: 'Portal SIP' },
                 { id: 'proyectos', label: 'Proyectos' },
                 { id: 'nosotros', label: 'Nosotros' },
                 { id: 'contacto', label: 'Contacto' },

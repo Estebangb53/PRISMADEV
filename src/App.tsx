@@ -1,15 +1,28 @@
-import { useState, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Navbar } from './components/Navbar.tsx';
 import { BarraProgreso } from './components/BarraProgreso.tsx';
-import { AuthProvider } from './lib/auth-context.tsx';
+import { LoadingSpinner } from './components/LoadingSpinner.tsx';
+import { ToastProvider } from './components/ToastProvider.tsx';
 import { Inicio } from './pages/Inicio.tsx';
-import { Soluciones } from './pages/Soluciones.tsx';
-import { SIP } from './pages/SIP.tsx';
-import { Proyectos } from './pages/Proyectos.tsx';
-import { Nosotros } from './pages/Nosotros.tsx';
-import { Contacto, SipTierOption } from './pages/Contacto.tsx';
-import { Portal } from './pages/Portal.tsx';
+import type { SipTierOption } from './pages/Contacto.tsx';
+
+const Soluciones = lazy(() =>
+  import('./pages/Soluciones.tsx').then((m) => ({ default: m.Soluciones }))
+);
+const SIP = lazy(() =>
+  import('./pages/SIP.tsx').then((m) => ({ default: m.SIP }))
+);
+const Proyectos = lazy(() =>
+  import('./pages/Proyectos.tsx').then((m) => ({ default: m.Proyectos }))
+);
+const Nosotros = lazy(() =>
+  import('./pages/Nosotros.tsx').then((m) => ({ default: m.Nosotros }))
+);
+const Contacto = lazy(() =>
+  import('./pages/Contacto.tsx').then((m) => ({ default: m.Contacto }))
+);
+const PortalWithAuth = lazy(() => import('./pages/PortalWithAuth.tsx'));
 
 type PageId =
   | 'inicio'
@@ -20,13 +33,59 @@ type PageId =
   | 'contacto'
   | 'portal';
 
+const VALID_PAGES = new Set<PageId>([
+  'inicio',
+  'soluciones',
+  'sip',
+  'proyectos',
+  'nosotros',
+  'contacto',
+  'portal',
+]);
+
 export interface NavigateOptions {
   interest?: string;
   sipTier?: SipTierOption;
 }
 
+function normalizePageId(raw: string): PageId {
+  const cleaned = raw.trim().replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!cleaned) return 'inicio';
+  if (VALID_PAGES.has(cleaned as PageId)) {
+    return cleaned as PageId;
+  }
+  return 'inicio';
+}
+
+function getPathForPage(page: PageId): string {
+  return page === 'inicio' ? '/' : `/${page}`;
+}
+
+function resolvePageFromLocation(): PageId {
+  const hashRaw = window.location.hash.replace('#', '').trim().toLowerCase();
+  if (hashRaw && VALID_PAGES.has(hashRaw as PageId)) {
+    const targetPage = hashRaw as PageId;
+    const cleanPath = getPathForPage(targetPage);
+    if (window.location.pathname !== cleanPath || window.location.hash) {
+      window.history.replaceState({ page: targetPage }, '', cleanPath);
+    }
+    return targetPage;
+  }
+  return normalizePageId(window.location.pathname);
+}
+
+function PageSuspenseFallback() {
+  return (
+    <div className="max-w-[1440px] mx-auto px-6 md:px-12 min-h-[55vh] flex items-center justify-center">
+      <LoadingSpinner label="Cargando vista" size="md" />
+    </div>
+  );
+}
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>('inicio');
+  const [currentPage, setCurrentPage] = useState<PageId>(() =>
+    resolvePageFromLocation()
+  );
   const [selectedInterest, setSelectedInterest] = useState<string | undefined>(
     undefined
   );
@@ -35,30 +94,20 @@ export default function App() {
   >(undefined);
   const shouldReduceMotion = useReducedMotion();
 
-  // Handle hash change synchronization
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (
-        hash === 'soluciones' ||
-        hash === 'sip' ||
-        hash === 'proyectos' ||
-        hash === 'nosotros' ||
-        hash === 'contacto' ||
-        hash === 'portal'
-      ) {
-        setCurrentPage(hash);
-      } else {
-        setCurrentPage('inicio');
-      }
+    const syncRoute = () => {
+      setCurrentPage(resolvePageFromLocation());
     };
 
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+    syncRoute();
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
-  // Update page title per view
   useEffect(() => {
     const titles: Record<PageId, string> = {
       inicio: 'PRISMA · Una idea entra. Un sistema sale.',
@@ -77,7 +126,7 @@ export default function App() {
     page: string,
     param?: string | NavigateOptions
   ) => {
-    const target = page.toLowerCase() as PageId;
+    const target = normalizePageId(page);
 
     if (typeof param === 'string') {
       setSelectedInterest(param);
@@ -90,15 +139,16 @@ export default function App() {
       setSelectedSipTier(undefined);
     }
 
-    if (window.location.hash !== `#${target}`) {
-      window.location.hash = `#${target}`;
+    const nextPath = getPathForPage(target);
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState({ page: target }, '', nextPath);
     }
     setCurrentPage(target);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <AuthProvider>
+    <ToastProvider>
       <div className="min-h-screen bg-white text-[#0B0B0D] flex flex-col font-sans selection:bg-[#FF2FA8] selection:text-[#0B0B0D]">
         {/* Scroll Progress Bar across the brand gradient */}
         <BarraProgreso />
@@ -108,45 +158,47 @@ export default function App() {
 
         {/* Main page view with 350ms fade transition */}
         <main className="grow w-full relative">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentPage}
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.35,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="w-full"
-            >
-              {currentPage === 'inicio' && (
-                <Inicio onNavigate={handleNavigate} />
-              )}
-              {currentPage === 'soluciones' && (
-                <Soluciones onNavigate={handleNavigate} />
-              )}
-              {currentPage === 'sip' && <SIP onNavigate={handleNavigate} />}
-              {currentPage === 'proyectos' && (
-                <Proyectos onNavigate={handleNavigate} />
-              )}
-              {currentPage === 'nosotros' && (
-                <Nosotros onNavigate={handleNavigate} />
-              )}
-              {currentPage === 'contacto' && (
-                <Contacto
-                  onNavigate={handleNavigate}
-                  initialInterest={selectedInterest}
-                  initialSipTier={selectedSipTier}
-                />
-              )}
-              {currentPage === 'portal' && (
-                <Portal onNavigate={handleNavigate} />
-              )}
-            </motion.div>
-          </AnimatePresence>
+          <Suspense fallback={<PageSuspenseFallback />}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentPage}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.35,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="w-full"
+              >
+                {currentPage === 'inicio' && (
+                  <Inicio onNavigate={handleNavigate} />
+                )}
+                {currentPage === 'soluciones' && (
+                  <Soluciones onNavigate={handleNavigate} />
+                )}
+                {currentPage === 'sip' && <SIP onNavigate={handleNavigate} />}
+                {currentPage === 'proyectos' && (
+                  <Proyectos onNavigate={handleNavigate} />
+                )}
+                {currentPage === 'nosotros' && (
+                  <Nosotros onNavigate={handleNavigate} />
+                )}
+                {currentPage === 'contacto' && (
+                  <Contacto
+                    onNavigate={handleNavigate}
+                    initialInterest={selectedInterest}
+                    initialSipTier={selectedSipTier}
+                  />
+                )}
+                {currentPage === 'portal' && (
+                  <PortalWithAuth onNavigate={handleNavigate} />
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </Suspense>
         </main>
       </div>
-    </AuthProvider>
+    </ToastProvider>
   );
 }

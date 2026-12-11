@@ -1174,12 +1174,26 @@ export function SIP({ onNavigate }: SIPProps) {
         </div>
       </section>
 
-      {/* 3. Escoge tu nivel — Minimalista y limpio sobre blanco, con Plus sólido en morado PRISMA */}
+      {/* 3. Escoge tu nivel — Glassmorphism sutil sobre lienzo #F5F5F7 con halos suaves */}
       <section
         id="elegir-nivel"
-        className="w-full bg-white py-[110px] md:py-[130px]"
+        className="relative overflow-hidden w-full bg-[#F5F5F7] py-[110px] md:py-[130px]"
       >
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12">
+        {/* Halos sutiles para refracción glassmorphism */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-[8%] w-[380px] h-[380px] rounded-full bg-[#4F7BFF]/14 blur-[90px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[440px] h-[440px] rounded-full bg-[#FF2FA8]/12 blur-[100px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-[8%] w-[380px] h-[380px] rounded-full bg-[#FF8A3D]/14 blur-[90px]"
+        />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12">
           <div className="text-center max-w-[680px] mx-auto mb-14 md:mb-16">
             <Reveal>
               <span className="block text-[13px] uppercase font-semibold tracking-[0.16em] text-[#6E6E73] mb-4">
@@ -1222,12 +1236,12 @@ export function SIP({ onNavigate }: SIPProps) {
                         : { y: isFeatured ? -8 : -5, scale: 1.015 }
                     }
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className={`relative rounded-[44px] md:rounded-[50px] p-8 md:p-10 flex flex-col justify-between h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] text-[#0B0B0D] backdrop-blur-xl ${
+                    className={`relative rounded-[44px] md:rounded-[50px] p-8 md:p-10 flex flex-col justify-between h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] text-[#0B0B0D] backdrop-blur-2xl ring-1 ring-inset ring-white/75 ${
                       isFeatured
-                        ? 'bg-gradient-to-br from-[#FF2FA8]/12 via-white/80 to-[#9B3CF5]/10 lg:scale-[1.03] lg:-translate-y-2 border-2 border-[#FF2FA8] shadow-[0_24px_60px_-20px_rgba(11,11,13,0.14)] hover:shadow-[0_32px_72px_-18px_rgba(255,47,168,0.22)]'
+                        ? 'bg-gradient-to-br from-[#FF2FA8]/14 via-white/75 to-[#9B3CF5]/12 lg:scale-[1.03] lg:-translate-y-2 border-2 border-[#FF2FA8] shadow-[0_24px_60px_-20px_rgba(11,11,13,0.14)] hover:shadow-[0_32px_72px_-18px_rgba(255,47,168,0.22)]'
                         : isPremium
-                          ? 'bg-gradient-to-br from-[#FFB547]/14 via-[#F5F5F7]/75 to-[#FF7A2F]/10 border border-[#E8E8ED]/90 hover:border-[#0B0B0D]/20 hover:shadow-[0_20px_48px_-20px_rgba(11,11,13,0.12)]'
-                          : 'bg-gradient-to-br from-[#4F7BFF]/12 via-[#F5F5F7]/75 to-white/75 border border-[#E8E8ED]/90 hover:border-[#0B0B0D]/20 hover:shadow-[0_20px_48px_-20px_rgba(11,11,13,0.12)]'
+                          ? 'bg-gradient-to-br from-[#FFB547]/16 via-white/65 to-[#FF7A2F]/12 border border-white/80 hover:border-[#0B0B0D]/20 hover:shadow-[0_20px_48px_-20px_rgba(11,11,13,0.12)]'
+                          : 'bg-gradient-to-br from-[#4F7BFF]/14 via-white/65 to-white/55 border border-white/80 hover:border-[#0B0B0D]/20 hover:shadow-[0_20px_48px_-20px_rgba(11,11,13,0.12)]'
                     }`}
                   >
                     {isFeatured && (
